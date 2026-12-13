@@ -70,6 +70,7 @@ main{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
 .example strong{color:#245f8c}
 .word-pronoun{color:#1f73b4;font-weight:800;background:#dceefa;padding:2px 5px;border-radius:5px}
 .word-clause{color:#1c6f52;font-weight:800;background:#def3ea;padding:2px 5px;border-radius:5px}
+.word-repair{color:#8a5609;font-weight:800;background:#fdf0d2;padding:2px 5px;border-radius:5px}
 .tip{background:#eaf6ef;border:1px solid #cce8d7;border-radius:11px;padding:12px 14px;margin-top:12px;font-size:14px}
 .audio-btn{border:1px solid #bfd8e7;background:#edf6fb;color:#245f80;border-radius:9px;padding:8px 11px;font-weight:800;font-size:13px}
 .audio-btn:hover{background:#dceef8}
@@ -194,10 +195,11 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
     <div class="eyebrow" style="color:#32769a">COMING IN A FUTURE BUILD</div>
     <h1 id="comingTitle">Learning Station</h1>
     <p id="comingDescription">This station is part of the Grammar Lab plan.</p>
-    <div class="tip">This station will be added in a future update. You can explore Pronoun Foundations or Sentence Lab now.</div>
+    <div class="tip">This station will be added in a future update. You can explore Pronoun Foundations, Sentence Lab, or Repair Workshop now.</div>
     <div class="action-row">
       <button class="primary-btn" onclick="openModule('pronoun')">Open Pronoun Lab</button>
       <button class="secondary-action" onclick="openModule('sentence')">Open Sentence Lab</button>
+      <button class="secondary-action" onclick="openModule('repair')">Open Repair Workshop</button>
     </div>
   </div>
 </section>
@@ -209,7 +211,7 @@ const STORAGE_KEY = "grammar_lab_grade6_v1";
 const modules = [
  {id:"pronoun",icon:"🔬",title:"Pronoun Lab",desc:"Investigate pronouns and the jobs they do.",accent:"#3984c6",tint:"#e7f2fb",ready:true},
  {id:"sentence",icon:"🧩",title:"Sentence Lab",desc:"Discover how sentences and clauses work.",accent:"#299b70",tint:"#e6f5ed",ready:true},
- {id:"repair",icon:"🛠️",title:"Repair Workshop",desc:"Find and fix grammar problems.",accent:"#d69b35",tint:"#fbf2df"},
+ {id:"repair",icon:"🛠️",title:"Repair Workshop",desc:"Find and fix grammar problems.",accent:"#d69b35",tint:"#fbf2df",ready:true},
  {id:"writing",icon:"✍️",title:"Writing Studio",desc:"Create, combine, and improve sentences.",accent:"#8964b5",tint:"#f1eafa"},
  {id:"mastery",icon:"🏆",title:"Mastery Center",desc:"Show what you know with independent checks.",accent:"#c46c87",tint:"#faeaf0"},
  {id:"reading",icon:"📖",title:"Grammar in Context",desc:"Explore grammar in short passages.",accent:"#4d9295",tint:"#e6f3f2"},
@@ -337,6 +339,66 @@ const moduleContent = {
    try:"Try it. Choose the best answer about sentences and clauses.",
    write:"Turn the sentence fragment into a complete sentence."
   }
+ },
+ repair: {
+  eyebrow: "REPAIR WORKSHOP • MODULE 3",
+  title: "Fixing Grammar & Sentence Problems",
+  subtitle: "Spot run-ons, fragments, unclear pronouns, and comma splices—and repair them cleanly.",
+  learnHtml: `
+    <h2>🛠️ How to spot common sentence repairs</h2>
+    <p>Good writers read their drafts with a careful eye for <strong>run-on sentences</strong>, <strong>comma splices</strong>, and <strong>unclear pronouns</strong> that can confuse a reader.</p>
+    <div class="example">
+      <p><strong>Run-on / comma splice:</strong> <span class="word-repair">Noah studied for the quiz, he didn't forget a single rule.</span></p>
+      <p><strong>Repaired:</strong> <span class="word-repair">Noah studied for the quiz, so</span> he didn't forget a single rule.</p>
+    </div>
+    <button class="audio-btn" onclick="speakText('Good writers spot run-on sentences, comma splices, and unclear pronouns. For example, change Noah studied for the quiz, he didn’t forget a single rule to Noah studied for the quiz, so he didn’t forget a single rule.')">🔊 Listen to the explanation</button>
+    <h3>Watch out for unclear pronouns</h3>
+    <p>If two people or things are named and a pronoun could mean either one, the sentence needs a clearer noun or a reworded pronoun.</p>
+    <div class="example">
+      <p><strong>Unclear:</strong> <span class="word-repair">Tessa told Maya that her locker was jammed.</span> (Whose locker—Tessa's or Maya's?)</p>
+      <p><strong>Clearer:</strong> <span class="word-repair">Tessa told Maya, “Your locker is jammed.”</span></p>
+    </div>
+    <div class="tip"><strong>Repair rule of thumb:</strong> Read your sentence out loud. If you run out of breath without a pause or get stuck wondering "who?" or "what?", it's ready for repair.</div>
+    <div class="action-row"><button class="primary-btn" onclick="showStep('see')">Continue to See It →</button></div>
+  `,
+  seeHtml: `
+    <h2>👀 See before-and-after repairs</h2>
+    <p>Compare each broken draft with a clean repair.</p>
+    <div class="example"><strong>Repair 1: Comma splice → Two sentences</strong><p><strong>Before:</strong> <span class="word-repair">The bell rang, everyone headed to lunch.</span></p><p><strong>After:</strong> <span class="word-repair">The bell rang. Everyone</span> headed to lunch.</p></div>
+    <div class="example"><strong>Repair 2: Fragment → Connected to main idea</strong><p><strong>Before:</strong> <span class="word-repair">Hoping to beat the rain home.</span></p><p><strong>After:</strong> <span class="word-repair">We pedaled faster, hoping</span> to beat the rain home.</p></div>
+    <div class="example"><strong>Repair 3: Unclear pronoun → Specific noun</strong><p><strong>Before:</strong> <span class="word-repair">The pitcher threw to the catcher, and he dropped it.</span> (Who is <em>he</em>?)</p><p><strong>After:</strong> <span class="word-repair">The pitcher threw to the catcher, and the catcher</span> dropped it.</p></div>
+    <button class="audio-btn" onclick="speakText('Before: The bell rang, everyone headed to lunch. After: The bell rang. Everyone headed to lunch.')">🔊 Hear the examples</button>
+    <div class="action-row"><button class="secondary-action" onclick="showStep('learn')">← Back</button><button class="primary-btn" onclick="showStep('try')">Try It →</button></div>
+  `,
+  tryTitle: "🧪 Try It: Grammar repair bench",
+  tryIntro: "Pick the best repair for each problem sentence. Try again anytime to learn why.",
+  practiceItems: [
+   {q:"How can you fix this comma splice? “We finished our notes, we started the review.”",opts:["We finished our notes we started the review.","We finished our notes, and we started the review.","Because we finished our notes, we started the review?","Finished our notes, we started the review."],a:1,why:"Joining two complete sentences with a comma and coordinating conjunction (“, and”) fixes the comma splice."},
+   {q:"What problem is in “Walking down the hall with a heavy backpack”?",opts:["It is a sentence fragment.","It has a misspelled word.","It uses too many commas.","It has a plural subject error."],a:0,why:"“Walking down the hall with a heavy backpack” lacks a main subject-verb sentence structure and can't stand alone."},
+   {q:"Which revision makes “Carlos gave Liam his notebook” clearest if the notebook belongs to Liam?",opts:["Carlos gave Liam his notebook.","Carlos gave Liam Liam's notebook.","His notebook gave Carlos to Liam.","Carlos gave his notebook."],a:1,why:"Replacing “his” with “Liam's” removes any doubt about whose notebook it is."},
+   {q:"Which sentence is a run-on because two full thoughts are smashed together with no joiner or punctuation?",opts:["The storm passed, so the sun came out.","When the storm passed, the sun came out.","The storm passed the sun came out.","The storm passed. The sun came out."],a:2,why:"“The storm passed the sun came out” fuses two independent clauses without punctuation or a connecting word."},
+   {q:"Which repair fixes “After the assembly ended. Because everyone was hungry.”?",opts:["After the assembly ended, everyone was hungry because they were.","Everyone was hungry after the assembly ended.","Because everyone was hungry. After the assembly ended.","After the assembly ended everyone was hungry."],a:1,why:"“Everyone was hungry after the assembly ended.” forms a single, complete, clear sentence with no fragments."}
+  ],
+  writeHtml: `
+    <h2>✍️ Write It: Fix the broken sentence</h2>
+    <p>Rewrite this sentence so it is clear, complete, and properly punctuated.</p>
+    <div class="example"><strong>Needs repair</strong><p>The movie started late, we still made it home before midnight.</p></div>
+    <label for="writingResponse"><strong>Your repaired sentence</strong></label>
+    <textarea id="writingResponse" placeholder="Write your repaired sentence here..."></textarea>
+    <div class="tip"><strong>Self-check:</strong> Did you fix the comma splice (for example, using a period, a semicolon, or a comma + conjunction like <em>but</em> or <em>yet</em>)? Does it read smoothly?</div>
+    <div class="action-row">
+      <button class="audio-btn" onclick="speakText('Repair this sentence: The movie started late, we still made it home before midnight.')">🔊 Listen to the directions</button>
+      <button class="primary-btn" onclick="saveWriting()">Save my writing</button>
+      <button class="secondary-action" onclick="showStep('try')">← Back to practice</button>
+    </div>
+    <div id="writingFeedback" aria-live="polite"></div>
+  `,
+  speech: {
+   learn:"How do we repair grammar problems? Look for run-ons, comma splices, fragments, and unclear pronouns.",
+   see:"See how each broken sentence is repaired into a clear sentence.",
+   try:"Try it. Choose the best repair for each sentence.",
+   write:"Rewrite the sentence to fix the comma splice cleanly."
+  }
  }
 };
 
@@ -354,9 +416,10 @@ function loadState(){
 function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){console.warn("Progress could not be saved in this browser.",e);}renderProgress();}
 function renderStations(){
  const grid=document.getElementById("stationGrid");
+ const badgeMap={pronoun:"Module 1 ready",sentence:"Module 2 ready",repair:"Module 3 ready"};
  grid.innerHTML=modules.map(m=>`
  <button class="module-card" style="--accent:${m.accent};--tint:${m.tint}" onclick="selectStation('${m.id}')" ${m.ready?'':'aria-label="'+m.title+', coming soon"'}>
- <div class="module-icon">${m.icon}</div><div><h3>${m.title}</h3><p>${m.desc}</p><div class="module-meta"><span class="pill ${m.ready?'ready':'soon'}">${m.ready?'Available now':'Coming soon'}</span>${m.id==='pronoun'?'<span class="pill">Module 1 ready</span>':m.id==='sentence'?'<span class="pill">Module 2 ready</span>':''}</div></div>
+ <div class="module-icon">${m.icon}</div><div><h3>${m.title}</h3><p>${m.desc}</p><div class="module-meta"><span class="pill ${m.ready?'ready':'soon'}">${m.ready?'Available now':'Coming soon'}</span>${badgeMap[m.id]?'<span class="pill">'+badgeMap[m.id]+'</span>':''}</div></div>
  </button>`).join("");
 }
 function selectStation(id){
