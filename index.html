@@ -69,6 +69,7 @@ main{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
 .example{background:#f0f6fa;border-left:4px solid var(--blue);border-radius:9px;padding:14px 16px;margin:12px 0}
 .example strong{color:#245f8c}
 .word-pronoun{color:#1f73b4;font-weight:800;background:#dceefa;padding:2px 5px;border-radius:5px}
+.word-clause{color:#1c6f52;font-weight:800;background:#def3ea;padding:2px 5px;border-radius:5px}
 .tip{background:#eaf6ef;border:1px solid #cce8d7;border-radius:11px;padding:12px 14px;margin-top:12px;font-size:14px}
 .audio-btn{border:1px solid #bfd8e7;background:#edf6fb;color:#245f80;border-radius:9px;padding:8px 11px;font-weight:800;font-size:13px}
 .audio-btn:hover{background:#dceef8}
@@ -170,9 +171,9 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 <section id="moduleView" class="view">
   <button class="back-btn" onclick="goHome()">← Back to learning stations</button>
   <div class="module-hero">
-    <div class="eyebrow" style="color:#32769a">PRONOUN LAB • MODULE 1</div>
-    <h1>Pronoun Foundations</h1>
-    <p>Discover what pronouns are, why writers use them, and how they connect to nouns.</p>
+    <div class="eyebrow" style="color:#32769a" id="moduleEyebrow">PRONOUN LAB • MODULE 1</div>
+    <h1 id="moduleTitle">Pronoun Foundations</h1>
+    <p id="moduleSubtitle">Discover what pronouns are, why writers use them, and how they connect to nouns.</p>
     <div class="step-row">
       <span class="step current" id="stepLearn">1. Learn It</span>
       <span class="step" id="stepSee">2. See It</span>
@@ -181,7 +182,45 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
     </div>
   </div>
 
-  <div id="learnPanel" class="lesson-card">
+  <div id="learnPanel" class="lesson-card"></div>
+  <div id="seePanel" class="lesson-card hidden"></div>
+  <div id="tryPanel" class="lesson-card hidden"></div>
+  <div id="writePanel" class="lesson-card hidden"></div>
+</section>
+
+<section id="comingView" class="view">
+  <button class="back-btn" onclick="goHome()">← Back to learning stations</button>
+  <div class="lesson-card">
+    <div class="eyebrow" style="color:#32769a">COMING IN A FUTURE BUILD</div>
+    <h1 id="comingTitle">Learning Station</h1>
+    <p id="comingDescription">This station is part of the Grammar Lab plan.</p>
+    <div class="tip">This station will be added in a future update. You can explore Pronoun Foundations or Sentence Lab now.</div>
+    <div class="action-row">
+      <button class="primary-btn" onclick="openModule('pronoun')">Open Pronoun Lab</button>
+      <button class="secondary-action" onclick="openModule('sentence')">Open Sentence Lab</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+"use strict";
+const STORAGE_KEY = "grammar_lab_grade6_v1";
+const modules = [
+ {id:"pronoun",icon:"🔬",title:"Pronoun Lab",desc:"Investigate pronouns and the jobs they do.",accent:"#3984c6",tint:"#e7f2fb",ready:true},
+ {id:"sentence",icon:"🧩",title:"Sentence Lab",desc:"Discover how sentences and clauses work.",accent:"#299b70",tint:"#e6f5ed",ready:true},
+ {id:"repair",icon:"🛠️",title:"Repair Workshop",desc:"Find and fix grammar problems.",accent:"#d69b35",tint:"#fbf2df"},
+ {id:"writing",icon:"✍️",title:"Writing Studio",desc:"Create, combine, and improve sentences.",accent:"#8964b5",tint:"#f1eafa"},
+ {id:"mastery",icon:"🏆",title:"Mastery Center",desc:"Show what you know with independent checks.",accent:"#c46c87",tint:"#faeaf0"},
+ {id:"reading",icon:"📖",title:"Grammar in Context",desc:"Explore grammar in short passages.",accent:"#4d9295",tint:"#e6f3f2"},
+ {id:"challenge",icon:"💡",title:"Challenge Bench",desc:"Stretch your skills with harder examples.",accent:"#657b9e",tint:"#eaf0f8"}
+];
+const moduleContent = {
+ pronoun: {
+  eyebrow: "PRONOUN LAB • MODULE 1",
+  title: "Pronoun Foundations",
+  subtitle: "Discover what pronouns are, why writers use them, and how they connect to nouns.",
+  learnHtml: `
     <h2>🔎 What is a pronoun?</h2>
     <p>A <strong>pronoun</strong> is a word that takes the place of a noun. Pronouns help us avoid repeating the same names and things over and over.</p>
     <div class="example">
@@ -197,9 +236,8 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
     </div>
     <div class="tip"><strong>Remember:</strong> A pronoun needs to make sense in the sentence. Your reader should be able to tell who or what the pronoun means.</div>
     <div class="action-row"><button class="primary-btn" onclick="showStep('see')">Continue to See It →</button></div>
-  </div>
-
-  <div id="seePanel" class="lesson-card hidden">
+  `,
+  seeHtml: `
     <h2>👀 See pronouns in action</h2>
     <p>Look at each example. Notice how the pronoun replaces a noun.</p>
     <div class="example"><strong>Example 1</strong><p>Elena likes science. <span class="word-pronoun">She</span> enjoys experiments.</p><p class="small">She replaces Elena.</p></div>
@@ -209,19 +247,17 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
     <p><strong>Careful:</strong> Not every short word is a pronoun. In "the red ball," the word <em>the</em> does not replace a noun. It comes before and helps identify the noun.</p>
     <button class="audio-btn" onclick="speakText('Elena likes science. She enjoys experiments. The robot stopped working. Dad repaired it. The students finished their work. They checked their answers.')">🔊 Hear the examples</button>
     <div class="action-row"><button class="secondary-action" onclick="showStep('learn')">← Back</button><button class="primary-btn" onclick="showStep('try')">Try It →</button></div>
-  </div>
-
-  <div id="tryPanel" class="lesson-card hidden">
-    <h2>🧪 Try It: Pronoun investigator</h2>
-    <p>Choose the best answer. In practice mode, you can try again and learn from feedback.</p>
-    <div class="progress-top"><span class="small" id="practiceCount">Question 1 of 5</span><span class="small" id="practiceScore">0 correct</span></div>
-    <div class="progress-track"><div class="progress-fill" id="practiceBar"></div></div>
-    <div id="practiceQuestion"></div>
-    <div id="practiceFeedback" aria-live="polite"></div>
-    <div class="action-row" id="practiceActions"></div>
-  </div>
-
-  <div id="writePanel" class="lesson-card hidden">
+  `,
+  tryTitle: "🧪 Try It: Pronoun investigator",
+  tryIntro: "Choose the best answer. In practice mode, you can try again and learn from feedback.",
+  practiceItems: [
+   {q:"Which word is the pronoun in this sentence? “Lena said she would help.”",opts:["Lena","said","she","help"],a:2,why:"She is the pronoun. It takes the place of the noun Lena."},
+   {q:"Which noun does the pronoun replace? “The puppy chased its ball.”",opts:["puppy","chased","ball","its"],a:0,why:"Its refers to the puppy. Puppy is the noun the pronoun connects to."},
+   {q:"Which sentence uses a pronoun to avoid repeating a noun?",opts:["Mia has a bike. Mia rides the bike.","Mia has a bike. She rides it.","Mia has a bike and a helmet.","The bike is blue."],a:1,why:"She replaces Mia, and it replaces bike."},
+   {q:"In “The players cheered because they won,” what does they refer to?",opts:["cheered","because","players","won"],a:2,why:"They refers to the players."},
+   {q:"Which word is NOT a pronoun in this sentence? “He placed the book on the desk.”",opts:["He","the","book","desk"],a:1,why:"The is an article. It does not take the place of a noun."}
+  ],
+  writeHtml: `
     <h2>✍️ Write It: Make the sentence better</h2>
     <p>Rewrite this short passage. Replace repeated nouns with pronouns where they make the meaning clear.</p>
     <div class="example"><strong>Original passage</strong><p>Sam has a new skateboard. Sam rides the skateboard after school. Sam practices tricks in the driveway.</p></div>
@@ -234,41 +270,78 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
       <button class="secondary-action" onclick="showStep('try')">← Back to practice</button>
     </div>
     <div id="writingFeedback" aria-live="polite"></div>
-  </div>
-</section>
+  `,
+  speech: {
+   learn:"What is a pronoun? A pronoun is a word that takes the place of a noun.",
+   see:"Look at the examples. Notice how each pronoun replaces a noun.",
+   try:"Try it. Choose the best answer to each question.",
+   write:"Rewrite the passage using pronouns where they make the meaning clear."
+  }
+ },
+ sentence: {
+  eyebrow: "SENTENCE LAB • MODULE 2",
+  title: "Sentences & Clauses",
+  subtitle: "Discover how subjects, predicates, and clauses build clear, complete sentences.",
+  learnHtml: `
+    <h2>🧩 What makes a complete sentence?</h2>
+    <p>A <strong>complete sentence</strong> expresses a full thought. It needs a <strong>subject</strong> (who or what the sentence is about) and a <strong>predicate</strong> (what the subject is or does).</p>
+    <div class="example">
+      <p><strong>Fragment (incomplete):</strong> <span class="word-clause">After the bell rang in the hallway</span></p>
+      <p><strong>Complete sentence:</strong> <span class="word-clause">The students packed their notebooks</span> after the bell rang in the hallway.</p>
+    </div>
+    <button class="audio-btn" onclick="speakText('A complete sentence expresses a full thought. It needs a subject, who or what the sentence is about, and a predicate, what the subject is or does.')">🔊 Listen to the explanation</button>
+    <h3>Independent vs. dependent clauses</h3>
+    <p>A <strong>clause</strong> is a group of words with a subject and a verb. An <strong>independent clause</strong> can stand alone as a sentence, while a <strong>dependent clause</strong> starts with a word like <em>because</em>, <em>when</em>, or <em>although</em> and cannot stand alone.</p>
+    <div class="example">
+      <p><strong>Independent clause:</strong> <span class="word-clause">We finished the chapter early.</span> (Can stand alone)</p>
+      <p><strong>Dependent clause:</strong> <span class="word-clause">When the rain stopped</span> (Leaves you waiting for more)</p>
+    </div>
+    <div class="tip"><strong>Remember:</strong> If a group of words starts with a word like <em>when</em>, <em>because</em>, or <em>if</em> and leaves a hanging question ("What happened?"), check if it needs a complete main clause.</div>
+    <div class="action-row"><button class="primary-btn" onclick="showStep('see')">Continue to See It →</button></div>
+  `,
+  seeHtml: `
+    <h2>👀 See clauses in action</h2>
+    <p>Look at how clauses work together in everyday writing.</p>
+    <div class="example"><strong>Example 1: Two clauses joined smoothly</strong><p><span class="word-clause">Although the wind was cold</span>, the team kept practicing.</p><p class="small">The dependent clause sets up the condition; the independent clause gives the complete thought.</p></div>
+    <div class="example"><strong>Example 2: Compound sentence</strong><p><span class="word-clause">Leo drafted his paragraph</span>, and <span class="word-clause">he checked the ending</span>.</p><p class="small">Two complete thoughts are joined with a comma and the coordinating conjunction <em>and</em>.</p></div>
+    <div class="example"><strong>Example 3: Spotting a fragment</strong><p><strong>Not a full sentence:</strong> <span class="word-clause">Because the library closed early</span></p><p class="small">Add a complete thought—like <em>we read our chapters at home</em>—to finish the idea.</p></div>
+    <button class="audio-btn" onclick="speakText('Although the wind was cold, the team kept practicing. Leo drafted his paragraph, and he checked the ending.')">🔊 Hear the examples</button>
+    <div class="action-row"><button class="secondary-action" onclick="showStep('learn')">← Back</button><button class="primary-btn" onclick="showStep('try')">Try It →</button></div>
+  `,
+  tryTitle: "🧪 Try It: Clause & sentence detective",
+  tryIntro: "Choose the best answer. You can check your reasoning and try again anytime.",
+  practiceItems: [
+   {q:"Which group of words is a complete sentence?",opts:["Before the game started on Saturday","The choir sang two songs at the assembly","Running across the wet soccer field","Because we forgot our folders"],a:1,why:"“The choir sang two songs at the assembly” has a subject and predicate and expresses a complete thought."},
+   {q:"Which part is the dependent clause in “When the buzzer sounded, the game ended”?",opts:["When the buzzer sounded","the game ended","the buzzer","sounded, the game"],a:0,why:"“When the buzzer sounded” begins with When and cannot stand alone as a complete sentence."},
+   {q:"Why is “Because the power went out in the gym” a fragment?",opts:["It has no nouns.","It is a dependent clause without a complete main thought.","It is too short to be a sentence.","It ends with a period."],a:1,why:"Starting with “Because” makes it a dependent clause; it needs an independent clause to finish the thought."},
+   {q:"Which sentence joins two complete thoughts correctly?",opts:["The bell rang we lined up.","Because the bell rang, we lined up.","The bell rang, so we lined up.","We lined up, because the bell rang."],a:2,why:"“The bell rang, so we lined up” joins two independent clauses with a comma and conjunction (so)."},
+   {q:"What makes a clause independent?",opts:["It starts with a question word.","It contains a subject and verb and can stand alone.","It has more than ten words.","It uses past-tense verbs only."],a:1,why:"An independent clause has both a subject and a predicate/verb and expresses a complete idea on its own."}
+  ],
+  writeHtml: `
+    <h2>✍️ Write It: Complete the thought</h2>
+    <p>Turn this sentence fragment into a clear, complete sentence—or combine it with a complete thought of your own.</p>
+    <div class="example"><strong>Sentence fragment</strong><p>Until the bus arrived at the corner</p></div>
+    <label for="writingResponse"><strong>Your complete sentence</strong></label>
+    <textarea id="writingResponse" placeholder="Write your complete sentence here..."></textarea>
+    <div class="tip"><strong>Self-check:</strong> Does your sentence express a complete thought? Did you use punctuation cleanly at the end?</div>
+    <div class="action-row">
+      <button class="audio-btn" onclick="speakText('Turn the fragment Until the bus arrived at the corner into a clear, complete sentence.')">🔊 Listen to the directions</button>
+      <button class="primary-btn" onclick="saveWriting()">Save my writing</button>
+      <button class="secondary-action" onclick="showStep('try')">← Back to practice</button>
+    </div>
+    <div id="writingFeedback" aria-live="polite"></div>
+  `,
+  speech: {
+   learn:"What makes a complete sentence? It needs a subject and a predicate and expresses a complete thought.",
+   see:"Look at how clauses work together in clear sentences.",
+   try:"Try it. Choose the best answer about sentences and clauses.",
+   write:"Turn the sentence fragment into a complete sentence."
+  }
+ }
+};
 
-<section id="comingView" class="view">
-  <button class="back-btn" onclick="goHome()">← Back to learning stations</button>
-  <div class="lesson-card">
-    <div class="eyebrow" style="color:#32769a">COMING IN A FUTURE BUILD</div>
-    <h1 id="comingTitle">Learning Station</h1>
-    <p id="comingDescription">This station is part of the Grammar Lab plan.</p>
-    <div class="tip">This station will be added in a future update. You can explore Pronoun Foundations now.</div>
-    <button class="primary-btn" onclick="openModule()">Open Pronoun Foundations</button>
-  </div>
-</section>
-</main>
-
-<script>
-"use strict";
-const STORAGE_KEY = "grammar_lab_grade6_v1";
-const modules = [
- {id:"pronoun",icon:"🔬",title:"Pronoun Lab",desc:"Investigate pronouns and the jobs they do.",accent:"#3984c6",tint:"#e7f2fb",ready:true},
- {id:"sentence",icon:"🧩",title:"Sentence Lab",desc:"Discover how sentences and clauses work.",accent:"#299b70",tint:"#e6f5ed"},
- {id:"repair",icon:"🛠️",title:"Repair Workshop",desc:"Find and fix grammar problems.",accent:"#d69b35",tint:"#fbf2df"},
- {id:"writing",icon:"✍️",title:"Writing Studio",desc:"Create, combine, and improve sentences.",accent:"#8964b5",tint:"#f1eafa"},
- {id:"mastery",icon:"🏆",title:"Mastery Center",desc:"Show what you know with independent checks.",accent:"#c46c87",tint:"#faeaf0"},
- {id:"reading",icon:"📖",title:"Grammar in Context",desc:"Explore grammar in short passages.",accent:"#4d9295",tint:"#e6f3f2"},
- {id:"challenge",icon:"💡",title:"Challenge Bench",desc:"Stretch your skills with harder examples.",accent:"#657b9e",tint:"#eaf0f8"}
-];
-const practiceItems = [
- {q:"Which word is the pronoun in this sentence? “Lena said she would help.”",opts:["Lena","said","she","help"],a:2,why:"She is the pronoun. It takes the place of the noun Lena."},
- {q:"Which noun does the pronoun replace? “The puppy chased its ball.”",opts:["puppy","chased","ball","its"],a:0,why:"Its refers to the puppy. Puppy is the noun the pronoun connects to."},
- {q:"Which sentence uses a pronoun to avoid repeating a noun?",opts:["Mia has a bike. Mia rides the bike.","Mia has a bike. She rides it.","Mia has a bike and a helmet.","The bike is blue."],a:1,why:"She replaces Mia, and it replaces bike."},
- {q:"In “The players cheered because they won,” what does they refer to?",opts:["cheered","because","players","won"],a:2,why:"They refers to the players."},
- {q:"Which word is NOT a pronoun in this sentence? “He placed the book on the desk.”",opts:["He","the","book","desk"],a:1,why:"The is an article. It does not take the place of a noun."}
-];
 let state = loadState();
+let currentModuleId = "pronoun";
 let practiceIndex = 0, practiceCorrect = 0, selectedOption = null, answered = false;
 let currentStep = "learn";
 let currentSpeechText = "Welcome to the Grammar Lab. Choose a learning station to begin.";
@@ -283,16 +356,17 @@ function renderStations(){
  const grid=document.getElementById("stationGrid");
  grid.innerHTML=modules.map(m=>`
  <button class="module-card" style="--accent:${m.accent};--tint:${m.tint}" onclick="selectStation('${m.id}')" ${m.ready?'':'aria-label="'+m.title+', coming soon"'}>
- <div class="module-icon">${m.icon}</div><div><h3>${m.title}</h3><p>${m.desc}</p><div class="module-meta"><span class="pill ${m.ready?'ready':'soon'}">${m.ready?'Available now':'Coming soon'}</span>${m.id==='pronoun'?'<span class="pill">Module 1 ready</span>':''}</div></div>
+ <div class="module-icon">${m.icon}</div><div><h3>${m.title}</h3><p>${m.desc}</p><div class="module-meta"><span class="pill ${m.ready?'ready':'soon'}">${m.ready?'Available now':'Coming soon'}</span>${m.id==='pronoun'?'<span class="pill">Module 1 ready</span>':m.id==='sentence'?'<span class="pill">Module 2 ready</span>':''}</div></div>
  </button>`).join("");
 }
 function selectStation(id){
- const module=modules.find(m=>m.id===id);
- if(!module)return;
- if(module.ready)openModule();else showComing(id);
+ const mod=modules.find(m=>m.id===id);
+ if(!mod)return;
+ if(mod.ready && moduleContent[id])openModule(id);else showComing(id);
 }
 function renderProgress(){
- const count=state.explored.includes("pronoun")?1:0;
+ const readyIds=Object.keys(moduleContent);
+ const count=state.explored.filter(id=>readyIds.includes(id)).length;
  document.getElementById("progressText").textContent=count+" of 7 modules explored";
  document.getElementById("overallProgress").style.width=(count/7*100)+"%";
  document.getElementById("studentName").value=state.studentName||"";
@@ -306,9 +380,30 @@ function showView(id){
  window.scrollTo({top:0,behavior:"smooth"});
 }
 function goHome(){showView("homeView");currentSpeechText="Welcome to the Grammar Lab. Choose a learning station to begin.";}
-function openModule(){
+function openModule(id="pronoun"){
+ const modData=moduleContent[id]||moduleContent.pronoun;
+ currentModuleId=id in moduleContent?id:"pronoun";
+ practiceIndex=0;practiceCorrect=0;selectedOption=null;answered=false;
  showView("moduleView");
- state.explored=[...new Set([...state.explored,"pronoun"])];
+ document.getElementById("moduleEyebrow").textContent=modData.eyebrow;
+ document.getElementById("moduleTitle").textContent=modData.title;
+ document.getElementById("moduleSubtitle").textContent=modData.subtitle;
+ document.getElementById("learnPanel").innerHTML=modData.learnHtml;
+ document.getElementById("seePanel").innerHTML=modData.seeHtml;
+ document.getElementById("tryPanel").innerHTML=`
+   <h2>${escapeHtml(modData.tryTitle)}</h2>
+   <p>${escapeHtml(modData.tryIntro)}</p>
+   <div class="progress-top"><span class="small" id="practiceCount">Question 1 of ${modData.practiceItems.length}</span><span class="small" id="practiceScore">0 correct</span></div>
+   <div class="progress-track"><div class="progress-fill" id="practiceBar"></div></div>
+   <div id="practiceQuestion"></div>
+   <div id="practiceFeedback" aria-live="polite"></div>
+   <div class="action-row" id="practiceActions"></div>
+ `;
+ document.getElementById("writePanel").innerHTML=modData.writeHtml;
+ const savedDraft=state.writings[currentModuleId]||"";
+ const textarea=document.getElementById("writingResponse");
+ if(textarea)textarea.value=savedDraft;
+ state.explored=[...new Set([...state.explored,currentModuleId])];
  state.lastVisit=new Date().toISOString();saveState();
  showStep("learn");
 }
@@ -320,27 +415,29 @@ function showComing(id){
 }
 function showStep(step){
  currentStep=step;
+ const modData=moduleContent[currentModuleId]||moduleContent.pronoun;
  ["learn","see","try","write"].forEach(s=>{
   document.getElementById(s+"Panel").classList.toggle("hidden",s!==step);
   const el=document.getElementById("step"+s.charAt(0).toUpperCase()+s.slice(1));
   el.classList.toggle("current",s===step);
  });
- if(step==="try" && practiceIndex===0 && !answered)renderPractice();
- const speechMap={learn:"What is a pronoun? A pronoun is a word that takes the place of a noun.",see:"Look at the examples. Notice how each pronoun replaces a noun.",try:"Try it. Choose the best answer to each question.",write:"Rewrite the passage using pronouns where they make the meaning clear."};
- currentSpeechText=speechMap[step]||"";
+ if(step==="try")renderPractice();
+ currentSpeechText=(modData.speech && modData.speech[step])||"";
  window.scrollTo({top:document.querySelector(".module-hero").offsetTop-75,behavior:"smooth"});
 }
 function renderPractice(){
- const item=practiceItems[practiceIndex];
+ const modData=moduleContent[currentModuleId]||moduleContent.pronoun;
+ const items=modData.practiceItems;
+ const item=items[practiceIndex];
  if(!item){
-  document.getElementById("practiceQuestion").innerHTML=`<div class="tip"><strong>Practice complete!</strong><p>You answered ${practiceCorrect} out of ${practiceItems.length} questions correctly.</p><p>Remember: practice is a chance to learn. Review any explanations, then try again when you're ready.</p></div>`;
+  document.getElementById("practiceQuestion").innerHTML=`<div class="tip"><strong>Practice complete!</strong><p>You answered ${practiceCorrect} out of ${items.length} questions correctly.</p><p>Remember: practice is a chance to learn. Review any explanations, then try again when you're ready.</p></div>`;
   document.getElementById("practiceFeedback").innerHTML="";
   document.getElementById("practiceActions").innerHTML='<button class="primary-btn" onclick="restartPractice()">Practice again</button><button class="secondary-action" onclick="showStep(\'write\')">Continue to Write It →</button>';
-  state.practiceAttempts++;state.practiceBest=Math.max(state.practiceBest,Math.round(practiceCorrect/practiceItems.length*100));saveState();return;
+  state.practiceAttempts++;state.practiceBest=Math.max(state.practiceBest,Math.round(practiceCorrect/items.length*100));saveState();return;
  }
- document.getElementById("practiceCount").textContent=`Question ${practiceIndex+1} of ${practiceItems.length}`;
+ document.getElementById("practiceCount").textContent=`Question ${practiceIndex+1} of ${items.length}`;
  document.getElementById("practiceScore").textContent=practiceCorrect+" correct";
- document.getElementById("practiceBar").style.width=(practiceIndex/practiceItems.length*100)+"%";
+ document.getElementById("practiceBar").style.width=(practiceIndex/items.length*100)+"%";
  document.getElementById("practiceQuestion").innerHTML=`<div class="question">${item.q}</div><div class="options">${item.opts.map((o,i)=>`<button class="option ${selectedOption===i?'selected':''}" onclick="chooseOption(${i})" ${answered?'disabled':''}><span>${String.fromCharCode(65+i)}.</span> ${escapeHtml(o)}</button>`).join("")}</div>`;
  document.getElementById("practiceFeedback").innerHTML="";
  document.getElementById("practiceActions").innerHTML=answered?'<button class="primary-btn" onclick="nextPractice()">Next question →</button>':'<button class="primary-btn" id="checkPractice" onclick="checkPractice()" disabled>Check answer</button>';
@@ -348,7 +445,8 @@ function renderPractice(){
 function chooseOption(i){if(answered)return;selectedOption=i;renderPractice();document.getElementById("checkPractice").disabled=false;}
 function checkPractice(){
  if(selectedOption===null)return;
- const item=practiceItems[practiceIndex];answered=true;
+ const modData=moduleContent[currentModuleId]||moduleContent.pronoun;
+ const item=modData.practiceItems[practiceIndex];answered=true;
  const good=selectedOption===item.a;if(good)practiceCorrect++;
  document.querySelectorAll("#practiceQuestion .option").forEach((b,i)=>{
   b.disabled=true;if(i===item.a)b.classList.add("correct");else if(i===selectedOption&&!good)b.classList.add("wrong");
@@ -362,8 +460,8 @@ function restartPractice(){practiceIndex=0;practiceCorrect=0;selectedOption=null
 function saveWriting(){
  const value=document.getElementById("writingResponse").value.trim();
  if(!value){document.getElementById("writingFeedback").innerHTML='<div class="feedback try">Write a sentence or two before saving your work.</div>';return;}
- state.writings.pronounFoundations=value;saveState();
- document.getElementById("writingFeedback").innerHTML='<div class="feedback good"><strong>Your writing has been saved on this device.</strong><br>Check your work: Did you use pronouns clearly? Can a reader tell what each pronoun means?</div>';
+ state.writings[currentModuleId]=value;saveState();
+ document.getElementById("writingFeedback").innerHTML='<div class="feedback good"><strong>Your writing has been saved on this device.</strong><br>Check your work: Did you check sentence clarity and meaning?</div>';
 }
 function speakText(text){
  currentSpeechText=text;
@@ -381,7 +479,7 @@ function downloadReport(){
 }
 function resetProgress(){
  if(!confirm("Reset all Grammar Lab progress saved in this browser on this device? This cannot be undone."))return;
- state=defaultState();saveState();document.getElementById("writingResponse").value="";alert("Progress has been reset on this device.");
+ state=defaultState();saveState();const ta=document.getElementById("writingResponse");if(ta)ta.value="";alert("Progress has been reset on this device.");
 }
 document.getElementById("studentName").addEventListener("input",e=>{state.studentName=e.target.value.trim();saveState();});
 document.addEventListener("keydown",e=>{
