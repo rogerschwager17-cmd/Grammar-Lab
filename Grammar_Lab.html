@@ -20,7 +20,7 @@ button{cursor:pointer}
 .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.3px}
 .brand-icon{width:40px;height:40px;border-radius:12px;background:#f0b84e;color:#172b3a;display:grid;place-items:center;font-size:22px}
 .brand small{display:block;font-size:11px;font-weight:500;opacity:.75;letter-spacing:1.1px}
-.top-actions{display:flex;align-items:center;gap:8px}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .top-actions button,.secondary-btn{border:1px solid #ffffff45;background:#ffffff12;color:white;border-radius:10px;padding:8px 12px;font-weight:700}
 .top-actions button:hover{background:#ffffff25}
 main{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
@@ -72,12 +72,16 @@ main{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
 .word-clause{color:#1c6f52;font-weight:800;background:#def3ea;padding:2px 5px;border-radius:5px}
 .word-repair{color:#8a5609;font-weight:800;background:#fdf0d2;padding:2px 5px;border-radius:5px}
 .tip{background:#eaf6ef;border:1px solid #cce8d7;border-radius:11px;padding:12px 14px;margin-top:12px;font-size:14px}
+.re-explain-box{background:#f5f0fc;border:1px solid #d8c8f2;border-left:4px solid var(--purple);border-radius:11px;padding:13px 15px;margin-top:12px;font-size:14px;color:#362452}
 .audio-btn{border:1px solid #bfd8e7;background:#edf6fb;color:#245f80;border-radius:9px;padding:8px 11px;font-weight:800;font-size:13px}
 .audio-btn:hover{background:#dceef8}
+.audio-btn.alt{border-color:#d5c4ef;background:#f5f0fc;color:#4f327a}
+.audio-btn.alt:hover{background:#e9defa}
 .primary-btn{border:0;background:var(--navy);color:white;border-radius:10px;padding:11px 16px;font-weight:800}
 .primary-btn:hover{background:#294d63}
 .primary-btn:disabled{opacity:.45;cursor:not-allowed}
 .secondary-action{border:1px solid var(--line);background:white;color:var(--ink);border-radius:10px;padding:10px 14px;font-weight:800}
+.secondary-action:hover{background:#f6f9fb}
 .action-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
 .question{font-size:19px;font-weight:800;margin:12px 0}
 .options{display:grid;gap:9px;margin:15px 0}
@@ -89,6 +93,19 @@ main{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
 .feedback{border-radius:11px;padding:12px 14px;margin-top:12px;font-size:14px}
 .feedback.good{background:#eaf7ef;color:#216743;border:1px solid #c8e8d4}
 .feedback.try{background:#fff7e8;color:#79591d;border:1px solid #f0dfb8}
+.lab-box{border:1px solid var(--line);background:#fafcfd;border-radius:14px;padding:16px;margin-top:16px}
+.lab-box h3{margin:0 0 6px;font-size:16px}
+.bucket-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.bucket-btn{border:1px solid #c8d7df;background:#fff;border-radius:11px;padding:11px 12px;text-align:left;font-weight:700;color:var(--ink)}
+.bucket-btn:hover{border-color:var(--blue);background:#f3f9fd}
+.bucket-btn.active-target{border:2px solid var(--blue);background:#ebf5fc;padding:10px 11px}
+.bucket-btn.good-bucket{border:2px solid var(--green);background:#edf8f1;padding:10px 11px}
+.bucket-btn.bad-bucket{border:2px solid var(--red);background:#fff2f1;padding:10px 11px}
+.tile-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tile-btn{border:1px solid #bfd3df;background:#ffffff;color:var(--ink);border-radius:10px;padding:9px 12px;font-weight:700;font-size:14px}
+.tile-btn:hover{border-color:var(--blue);background:#f2f8fc}
+.tile-btn.picked{background:var(--navy);color:#fff;border-color:var(--navy)}
+.built-zone{min-height:48px;border:1px dashed #9fb5c4;background:#fff;border-radius:11px;padding:10px 12px;margin:10px 0;font-weight:700}
 textarea{width:100%;min-height:105px;border:1px solid #cbd8df;border-radius:11px;padding:12px;resize:vertical}
 textarea:focus,input:focus{outline:3px solid #3984c630;border-color:var(--blue)}
 .hidden{display:none!important}
@@ -101,7 +118,7 @@ textarea:focus,input:focus{outline:3px solid #3984c630;border-color:var(--blue)}
 hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 @media(max-width:700px){
  .hero{grid-template-columns:1fr;padding:23px}.hero-art{display:none}
- .station-grid{grid-template-columns:1fr}
+ .station-grid,.bucket-row{grid-template-columns:1fr}
  .topbar{padding:10px 13px}.brand{font-size:14px}.top-actions button{padding:7px 9px;font-size:12px}
  main{padding:18px 13px 45px}.section-head{align-items:flex-start;flex-direction:column}
  .stat-grid{grid-template-columns:1fr}
@@ -122,6 +139,8 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
   <div class="top-actions">
     <button type="button" onclick="goHome()">⌂ Home</button>
     <button type="button" onclick="speakCurrent()">🔊 Listen</button>
+    <button type="button" onclick="explainCurrentAgain()">💡 Explain Again</button>
+    <button type="button" onclick="hearExampleSentence()">🗣️ Hear Sentence</button>
   </div>
 </header>
 
@@ -209,9 +228,9 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 "use strict";
 const STORAGE_KEY = "grammar_lab_grade6_v1";
 const modules = [
- {id:"pronoun",icon:"🔬",title:"Pronoun Lab",desc:"Investigate pronouns and the jobs they do.",accent:"#3984c6",tint:"#e7f2fb",ready:true},
- {id:"sentence",icon:"🧩",title:"Sentence Lab",desc:"Discover how sentences and clauses work.",accent:"#299b70",tint:"#e6f5ed",ready:true},
- {id:"repair",icon:"🛠️",title:"Repair Workshop",desc:"Find and fix grammar problems.",accent:"#d69b35",tint:"#fbf2df",ready:true},
+ {id:"pronoun",icon:"🔬",title:"Pronoun Lab",desc:"Investigate pronouns, antecedents, and pronoun types.",accent:"#3984c6",tint:"#e7f2fb",ready:true},
+ {id:"sentence",icon:"🧩",title:"Sentence Lab",desc:"Analyze clauses and build clear sentences.",accent:"#299b70",tint:"#e6f5ed",ready:true},
+ {id:"repair",icon:"🛠️",title:"Repair Workshop",desc:"Find and fix fragments, run-ons, and unclear pronouns.",accent:"#d69b35",tint:"#fbf2df",ready:true},
  {id:"writing",icon:"✍️",title:"Writing Studio",desc:"Create, combine, and improve sentences.",accent:"#8964b5",tint:"#f1eafa"},
  {id:"mastery",icon:"🏆",title:"Mastery Center",desc:"Show what you know with independent checks.",accent:"#c46c87",tint:"#faeaf0"},
  {id:"reading",icon:"📖",title:"Grammar in Context",desc:"Explore grammar in short passages.",accent:"#4d9295",tint:"#e6f3f2"},
@@ -220,191 +239,262 @@ const modules = [
 const moduleContent = {
  pronoun: {
   eyebrow: "PRONOUN LAB • MODULE 1",
-  title: "Pronoun Foundations",
-  subtitle: "Discover what pronouns are, why writers use them, and how they connect to nouns.",
+  title: "Pronoun Foundations & Sorting",
+  subtitle: "Connect pronouns to nouns, spot unclear references, and sort pronoun jobs.",
   learnHtml: `
     <h2>🔎 What is a pronoun?</h2>
-    <p>A <strong>pronoun</strong> is a word that takes the place of a noun. Pronouns help us avoid repeating the same names and things over and over.</p>
+    <p>A <strong>pronoun</strong> is a word that takes the place of a noun so you don't repeat the same names or things over and over. The noun a pronoun replaces is called its <strong>antecedent</strong>.</p>
     <div class="example">
       <p><strong>Without a pronoun:</strong> Maya has a puppy. Maya takes the puppy for a walk. Maya loves the puppy.</p>
       <p><strong>With pronouns:</strong> Maya has a puppy. <span class="word-pronoun">She</span> takes <span class="word-pronoun">it</span> for a walk. <span class="word-pronoun">She</span> loves <span class="word-pronoun">it</span>.</p>
     </div>
-    <button class="audio-btn" onclick="speakText('A pronoun is a word that takes the place of a noun. Pronouns help us avoid repeating the same names and things over and over. Maya has a puppy. She takes it for a walk. She loves it.')">🔊 Listen to the explanation</button>
-    <h3>Meet the noun and the pronoun</h3>
-    <p>The <strong>noun</strong> is the person, place, thing, or idea being named. The <strong>pronoun</strong> takes the place of that noun.</p>
-    <div class="example">
-      <p><strong>Jordan</strong> finished the project. <strong class="word-pronoun">He</strong> turned it in.</p>
-      <p><strong>Jordan</strong> is the noun. <strong class="word-pronoun">He</strong> is the pronoun that takes its place.</p>
+    <div class="action-row">
+      <button class="audio-btn" onclick="speakText(currentSpeechText)">🔊 Listen</button>
+      <button class="audio-btn alt" onclick="explainCurrentAgain()">💡 Explain Again</button>
+      <button class="audio-btn" onclick="hearExampleSentence()">🗣️ Hear Sentence</button>
     </div>
-    <div class="tip"><strong>Remember:</strong> A pronoun needs to make sense in the sentence. Your reader should be able to tell who or what the pronoun means.</div>
+    <h3>Pronoun jobs you will sort</h3>
+    <p>Pronouns do different jobs depending on where they sit in a sentence: <strong>Subject</strong> (<em>I, you, he, she, it, we, they</em>), <strong>Object</strong> (<em>me, him, her, us, them</em>), <strong>Possessive</strong> (<em>mine, yours, his, hers, ours, theirs</em>), and <strong>Reflexive</strong> (<em>myself, yourself, himself, herself, themselves</em>).</p>
+    <div class="example">
+      <p><strong>Jordan</strong> finished the project. <strong class="word-pronoun">He</strong> turned it in, and the feedback was <strong class="word-pronoun">his</strong>.</p>
+    </div>
+    <div class="tip"><strong>Unclear pronoun check:</strong> In “The teacher spoke to the student after she finished,” <em>she</em> could mean the teacher or the student. When a pronoun could point to two nouns, make the meaning clear!</div>
+    <div id="reExplainBox" class="re-explain-box hidden"></div>
     <div class="action-row"><button class="primary-btn" onclick="showStep('see')">Continue to See It →</button></div>
   `,
   seeHtml: `
-    <h2>👀 See pronouns in action</h2>
-    <p>Look at each example. Notice how the pronoun replaces a noun.</p>
-    <div class="example"><strong>Example 1</strong><p>Elena likes science. <span class="word-pronoun">She</span> enjoys experiments.</p><p class="small">She replaces Elena.</p></div>
-    <div class="example"><strong>Example 2</strong><p>The robot stopped working. Dad repaired <span class="word-pronoun">it</span>.</p><p class="small">It replaces the robot.</p></div>
-    <div class="example"><strong>Example 3</strong><p>The students finished their work. <span class="word-pronoun">They</span> checked their answers.</p><p class="small">They replaces the students.</p></div>
-    <h3>Compare: Is it a pronoun?</h3>
-    <p><strong>Careful:</strong> Not every short word is a pronoun. In "the red ball," the word <em>the</em> does not replace a noun. It comes before and helps identify the noun.</p>
-    <button class="audio-btn" onclick="speakText('Elena likes science. She enjoys experiments. The robot stopped working. Dad repaired it. The students finished their work. They checked their answers.')">🔊 Hear the examples</button>
+    <h2>👀 See pronouns & antecedents in action</h2>
+    <p>Compare clear examples with vague or tricky ones.</p>
+    <div class="example"><strong>Clear match</strong><p>Elena likes science. <span class="word-pronoun">She</span> enjoys experiments.</p><p class="small"><em>She</em> clearly replaces <em>Elena</em>.</p></div>
+    <div class="example"><strong>Pronoun jobs</strong><p><span class="word-pronoun">They</span> handed <span class="word-pronoun">us</span> the score sheet—the win was <span class="word-pronoun">ours</span>.</p><p class="small"><em>They</em> = subject, <em>us</em> = object, <em>ours</em> = possessive.</p></div>
+    <div class="example"><strong>Watch out! Vague reference</strong><p><strong>Unclear:</strong> Sam told Leo that <span class="word-repair">his</span> bike was flat. (Sam's or Leo's?)</p><p class="small">Fix it by naming whose bike it is: “Sam told Leo that Leo's bike was flat.”</p></div>
+    <div id="reExplainBox" class="re-explain-box hidden"></div>
+    <div class="action-row">
+      <button class="audio-btn" onclick="speakText(currentSpeechText)">🔊 Listen</button>
+      <button class="audio-btn alt" onclick="explainCurrentAgain()">💡 Explain Again</button>
+      <button class="audio-btn" onclick="hearExampleSentence()">🗣️ Hear Sentence</button>
+    </div>
     <div class="action-row"><button class="secondary-action" onclick="showStep('learn')">← Back</button><button class="primary-btn" onclick="showStep('try')">Try It →</button></div>
   `,
-  tryTitle: "🧪 Try It: Pronoun investigator",
-  tryIntro: "Choose the best answer. In practice mode, you can try again and learn from feedback.",
+  tryTitle: "🧪 Try It: Pronoun investigator & sorting lab",
+  tryIntro: "Answer the check below, then try the click-to-sort Pronoun Sorting Lab right underneath.",
   practiceItems: [
-   {q:"Which word is the pronoun in this sentence? “Lena said she would help.”",opts:["Lena","said","she","help"],a:2,why:"She is the pronoun. It takes the place of the noun Lena."},
-   {q:"Which noun does the pronoun replace? “The puppy chased its ball.”",opts:["puppy","chased","ball","its"],a:0,why:"Its refers to the puppy. Puppy is the noun the pronoun connects to."},
-   {q:"Which sentence uses a pronoun to avoid repeating a noun?",opts:["Mia has a bike. Mia rides the bike.","Mia has a bike. She rides it.","Mia has a bike and a helmet.","The bike is blue."],a:1,why:"She replaces Mia, and it replaces bike."},
-   {q:"In “The players cheered because they won,” what does they refer to?",opts:["cheered","because","players","won"],a:2,why:"They refers to the players."},
-   {q:"Which word is NOT a pronoun in this sentence? “He placed the book on the desk.”",opts:["He","the","book","desk"],a:1,why:"The is an article. It does not take the place of a noun."}
+   {q:"In “Maria and James went to the library. She checked out three books,” who is the antecedent of “She”?",opts:["Maria","James","the library","three books"],a:0,why:"“She” refers to Maria, who is the person who checked out the books.",simpler:"Think: James is a boy, and the library is a place, so “She” points back to Maria.",altExample:"“Carlos and Nina brought lunch. She packed apple slices.” Here, “She” points back to Nina.",retryQ:"In “Carlos and Nina brought lunch. She packed apple slices,” who does “She” replace?",retryOpts:["Carlos","Nina","lunch","slices"],retryA:1,retryWhy:"“She” replaces Nina."},
+   {q:"Why is “The teacher spoke to the student after she finished” tricky?",opts:["It has no verb.","“She” could mean either the teacher or the student.","It uses a plural pronoun.","It has no nouns."],a:1,why:"Both “teacher” and “student” can take “she,” making the reference unclear.",simpler:"Ask yourself: 'Who finished—the teacher or the student?' If you can't tell for sure, the pronoun is unclear.",altExample:"“Coach Lin told Devon that he won the heat.” Who is “he”?",retryQ:"In “Coach Lin told Devon that he won the heat,” what is the issue?",retryOpts:["It is a fragment.","“He” could refer to Coach Lin or Devon.","It needs a question mark.","It has no pronoun."],retryA:1,retryWhy:"“He” could refer to either Coach Lin or Devon, so the sentence needs clarification."},
+   {q:"Which pronoun completes “Alex and ___ walked to the bus stop” as part of the subject?",opts:["me","I","him","them"],a:1,why:"Use subject pronoun “I” when the pronoun is part of who is doing the action.",simpler:"Drop 'Alex and' to test: you would say 'I walked,' not 'Me walked.'",altExample:"Test the single pronoun first: “___ rode the scooter.”",retryQ:"Which pronoun fits “Jordan and ___ finished the poster”?",retryOpts:["me","him","I","us"],retryA:2,retryWhy:"“I” is the subject pronoun (“I finished the poster”)."},
+   {q:"Which word is a possessive pronoun in “That notebook is mine, not yours”?",opts:["That","notebook","mine","is"],a:2,why:"“Mine” shows ownership on its own without repeating “my notebook.”",simpler:"Possessive pronouns show ownership—like mine, yours, his, hers, ours, and theirs.",altExample:"“This seat is ours, and that one is theirs.”",retryQ:"Which word is a possessive pronoun in “The backpack on the bench is hers”?",retryOpts:["The","backpack","bench","hers"],retryA:3,retryWhy:"“Hers” shows ownership without repeating a noun."},
+   {q:"Which sentence uses a reflexive pronoun correctly?",opts:["They built the bridge themself.","I reminded myself to pack my gym shoes.","She waved to himself.","We gave theirs a turn."],a:1,why:"“Myself” reflects back to the subject “I.”",simpler:"Match the reflexive pronoun to the subject: I → myself, she → herself, they → themselves.",altExample:"“Maya made the sign herself.”",retryQ:"Which sentence uses a reflexive pronoun that matches its subject?",retryOpts:["He tied her shoes myself.","They set up the table themselves.","She blamed himself.","I saw themselves."],retryA:1,retryWhy:"“They” pairs with “themselves.”"}
   ],
+  sorter: {
+   title: "🗂️ Pronoun Sorting Lab (Click-to-Sort)",
+   prompt: "Click a pronoun card, then click the matching job bucket (works with trackpad, touch, or mouse).",
+   buckets: ["Subject","Object","Possessive","Reflexive"],
+   cards: [
+    {id:"s1",text:"They cheered loudly.",pronoun:"They",type:"Subject"},
+    {id:"s2",text:"Coach handed us a pass.",pronoun:"us",type:"Object"},
+    {id:"s3",text:"That jacket is mine.",pronoun:"mine",type:"Possessive"},
+    {id:"s4",text:"He baked the bread himself.",pronoun:"himself",type:"Reflexive"}
+   ]
+  },
   writeHtml: `
-    <h2>✍️ Write It: Make the sentence better</h2>
-    <p>Rewrite this short passage. Replace repeated nouns with pronouns where they make the meaning clear.</p>
+    <h2>✍️ Write It: Make the sentence clear</h2>
+    <p>Rewrite this passage so pronouns avoid boring repetition and keep every reference clear.</p>
     <div class="example"><strong>Original passage</strong><p>Sam has a new skateboard. Sam rides the skateboard after school. Sam practices tricks in the driveway.</p></div>
     <label for="writingResponse"><strong>Your revised passage</strong></label>
     <textarea id="writingResponse" placeholder="Write your improved passage here..."></textarea>
-    <div class="tip"><strong>Self-check:</strong> Did you replace repeated nouns? Can a reader tell who or what each pronoun means? Does every sentence still make sense?</div>
+    <div id="reExplainBox" class="re-explain-box hidden"></div>
+    <div class="tip"><strong>Self-check:</strong> Did you replace repeated nouns with clear pronouns? Can a reader tell who or what each pronoun means?</div>
     <div class="action-row">
-      <button class="audio-btn" onclick="speakText('Sam has a new skateboard. Sam rides the skateboard after school. Sam practices tricks in the driveway. Rewrite the passage using pronouns where they make the meaning clear.')">🔊 Listen to the directions</button>
+      <button class="audio-btn" onclick="speakText(currentSpeechText)">🔊 Listen</button>
+      <button class="audio-btn alt" onclick="explainCurrentAgain()">💡 Explain Again</button>
+      <button class="audio-btn" onclick="hearExampleSentence()">🗣️ Hear Sentence</button>
+    </div>
+    <div class="action-row">
       <button class="primary-btn" onclick="saveWriting()">Save my writing</button>
       <button class="secondary-action" onclick="showStep('try')">← Back to practice</button>
     </div>
     <div id="writingFeedback" aria-live="polite"></div>
   `,
   speech: {
-   learn:"What is a pronoun? A pronoun is a word that takes the place of a noun.",
-   see:"Look at the examples. Notice how each pronoun replaces a noun.",
-   try:"Try it. Choose the best answer to each question.",
-   write:"Rewrite the passage using pronouns where they make the meaning clear."
-  }
+   learn:"A pronoun takes the place of a noun, which is called its antecedent. Pronouns can act as subjects, objects, possessives, or reflexives.",
+   see:"Look at how clear pronouns match their antecedents while vague pronouns leave the reader guessing.",
+   try:"Try the questions and sort each pronoun into its job bucket.",
+   write:"Rewrite the passage using clear pronouns so the reader knows what each one means."
+  },
+  reExplain: {
+   learn:"Think of a pronoun like a stand-in player. If Maya is already named, 'She' can step in for Maya so you don't say 'Maya' three times in a row.",
+   see:"If a sentence says 'Sam told Leo that his bike was flat,' stop and ask: whose bike? If two people could fit, swap in the name to make it crystal clear.",
+   try:"Check who or what does the action or owns the item before picking your answer or sorting a pronoun.",
+   write:"Replace 'the skateboard' with 'it' and 'Sam' with 'He' where the meaning stays clear."
+  },
+  sampleSentence: "Maya has a puppy. She takes it for a walk."
  },
  sentence: {
   eyebrow: "SENTENCE LAB • MODULE 2",
-  title: "Sentences & Clauses",
-  subtitle: "Discover how subjects, predicates, and clauses build clear, complete sentences.",
+  title: "Clauses & Sentence Builder",
+  subtitle: "Distinguish clauses, combine short sentences, and build clear structures.",
   learnHtml: `
-    <h2>🧩 What makes a complete sentence?</h2>
-    <p>A <strong>complete sentence</strong> expresses a full thought. It needs a <strong>subject</strong> (who or what the sentence is about) and a <strong>predicate</strong> (what the subject is or does).</p>
+    <h2>🧩 Independent vs. dependent clauses</h2>
+    <p>A <strong>complete sentence</strong> needs a subject and predicate and expresses a full thought. An <strong>independent clause</strong> can stand alone, while a <strong>dependent clause</strong> starts with a word like <em>when</em>, <em>because</em>, or <em>although</em> and cannot stand alone.</p>
     <div class="example">
-      <p><strong>Fragment (incomplete):</strong> <span class="word-clause">After the bell rang in the hallway</span></p>
-      <p><strong>Complete sentence:</strong> <span class="word-clause">The students packed their notebooks</span> after the bell rang in the hallway.</p>
+      <p><strong>Independent clause:</strong> <span class="word-clause">The dog barked.</span> (Complete thought)</p>
+      <p><strong>Dependent clause:</strong> <span class="word-clause">when the mail carrier arrived</span> (Needs a main clause)</p>
     </div>
-    <button class="audio-btn" onclick="speakText('A complete sentence expresses a full thought. It needs a subject, who or what the sentence is about, and a predicate, what the subject is or does.')">🔊 Listen to the explanation</button>
-    <h3>Independent vs. dependent clauses</h3>
-    <p>A <strong>clause</strong> is a group of words with a subject and a verb. An <strong>independent clause</strong> can stand alone as a sentence, while a <strong>dependent clause</strong> starts with a word like <em>because</em>, <em>when</em>, or <em>although</em> and cannot stand alone.</p>
-    <div class="example">
-      <p><strong>Independent clause:</strong> <span class="word-clause">We finished the chapter early.</span> (Can stand alone)</p>
-      <p><strong>Dependent clause:</strong> <span class="word-clause">When the rain stopped</span> (Leaves you waiting for more)</p>
+    <h3>Combining sentences</h3>
+    <p>Combine two short ideas into a <strong>compound</strong> sentence (using a comma + coordinating conjunction like <em>and</em>, <em>but</em>, or <em>so</em>) or a <strong>complex</strong> sentence (joining an independent clause with a dependent clause).</p>
+    <div id="reExplainBox" class="re-explain-box hidden"></div>
+    <div class="action-row">
+      <button class="audio-btn" onclick="speakText(currentSpeechText)">🔊 Listen</button>
+      <button class="audio-btn alt" onclick="explainCurrentAgain()">💡 Explain Again</button>
+      <button class="audio-btn" onclick="hearExampleSentence()">🗣️ Hear Sentence</button>
     </div>
-    <div class="tip"><strong>Remember:</strong> If a group of words starts with a word like <em>when</em>, <em>because</em>, or <em>if</em> and leaves a hanging question ("What happened?"), check if it needs a complete main clause.</div>
     <div class="action-row"><button class="primary-btn" onclick="showStep('see')">Continue to See It →</button></div>
   `,
   seeHtml: `
-    <h2>👀 See clauses in action</h2>
-    <p>Look at how clauses work together in everyday writing.</p>
-    <div class="example"><strong>Example 1: Two clauses joined smoothly</strong><p><span class="word-clause">Although the wind was cold</span>, the team kept practicing.</p><p class="small">The dependent clause sets up the condition; the independent clause gives the complete thought.</p></div>
-    <div class="example"><strong>Example 2: Compound sentence</strong><p><span class="word-clause">Leo drafted his paragraph</span>, and <span class="word-clause">he checked the ending</span>.</p><p class="small">Two complete thoughts are joined with a comma and the coordinating conjunction <em>and</em>.</p></div>
-    <div class="example"><strong>Example 3: Spotting a fragment</strong><p><strong>Not a full sentence:</strong> <span class="word-clause">Because the library closed early</span></p><p class="small">Add a complete thought—like <em>we read our chapters at home</em>—to finish the idea.</p></div>
-    <button class="audio-btn" onclick="speakText('Although the wind was cold, the team kept practicing. Leo drafted his paragraph, and he checked the ending.')">🔊 Hear the examples</button>
+    <h2>👀 See clauses & combined sentences</h2>
+    <p>Look at how the same two ideas can be combined.</p>
+    <div class="example"><strong>Base ideas</strong><p>The dog barked. + The mail carrier arrived.</p></div>
+    <div class="example"><strong>Compound combination</strong><p><span class="word-clause">The dog barked</span>, and <span class="word-clause">the mail carrier arrived</span>.</p><p class="small">Two independent clauses joined with a comma and <em>and</em>.</p></div>
+    <div class="example"><strong>Complex combination</strong><p><span class="word-clause">The dog barked</span> <span class="word-clause">when the mail carrier arrived</span>.</p><p class="small">A dependent clause (“when the mail carrier arrived”) added to an independent clause.</p></div>
+    <div id="reExplainBox" class="re-explain-box hidden"></div>
+    <div class="action-row">
+      <button class="audio-btn" onclick="speakText(currentSpeechText)">🔊 Listen</button>
+      <button class="audio-btn alt" onclick="explainCurrentAgain()">💡 Explain Again</button>
+      <button class="audio-btn" onclick="hearExampleSentence()">🗣️ Hear Sentence</button>
+    </div>
     <div class="action-row"><button class="secondary-action" onclick="showStep('learn')">← Back</button><button class="primary-btn" onclick="showStep('try')">Try It →</button></div>
   `,
-  tryTitle: "🧪 Try It: Clause & sentence detective",
-  tryIntro: "Choose the best answer. You can check your reasoning and try again anytime.",
+  tryTitle: "🧪 Try It: Clause check & sentence builder",
+  tryIntro: "Complete the practice question, then click tiles below to build a combined sentence.",
   practiceItems: [
-   {q:"Which group of words is a complete sentence?",opts:["Before the game started on Saturday","The choir sang two songs at the assembly","Running across the wet soccer field","Because we forgot our folders"],a:1,why:"“The choir sang two songs at the assembly” has a subject and predicate and expresses a complete thought."},
-   {q:"Which part is the dependent clause in “When the buzzer sounded, the game ended”?",opts:["When the buzzer sounded","the game ended","the buzzer","sounded, the game"],a:0,why:"“When the buzzer sounded” begins with When and cannot stand alone as a complete sentence."},
-   {q:"Why is “Because the power went out in the gym” a fragment?",opts:["It has no nouns.","It is a dependent clause without a complete main thought.","It is too short to be a sentence.","It ends with a period."],a:1,why:"Starting with “Because” makes it a dependent clause; it needs an independent clause to finish the thought."},
-   {q:"Which sentence joins two complete thoughts correctly?",opts:["The bell rang we lined up.","Because the bell rang, we lined up.","The bell rang, so we lined up.","We lined up, because the bell rang."],a:2,why:"“The bell rang, so we lined up” joins two independent clauses with a comma and conjunction (so)."},
-   {q:"What makes a clause independent?",opts:["It starts with a question word.","It contains a subject and verb and can stand alone.","It has more than ten words.","It uses past-tense verbs only."],a:1,why:"An independent clause has both a subject and a predicate/verb and expresses a complete idea on its own."}
+   {q:"Which group of words is a dependent clause?",opts:["The choir sang loudly","When the bell rang","We packed our bags","The bus arrived early"],a:1,why:"“When the bell rang” starts with “When” and cannot stand alone as a complete sentence.",simpler:"A dependent clause starts with a word like when, because, or although and leaves you waiting for more.",altExample:"“Because it started to snow” leaves you asking: what happened because it started to snow?",retryQ:"Which group of words cannot stand alone as a complete sentence?",retryOpts:["Although the rain stopped","The players cheered","We finished the lab","Tessa opened her book"],retryA:0,retryWhy:"“Although the rain stopped” is a dependent clause and needs an independent clause."},
+   {q:"How are “The dog barked” and “The mail carrier arrived” combined in “The dog barked, and the mail carrier arrived”?",opts:["As a fragment","As a compound sentence","As a single dependent clause","As a run-on"],a:1,why:"Two independent clauses are joined with a comma and coordinating conjunction (“and”).",simpler:"Compound = two complete thoughts joined together smoothly (like with ', and' or ', so').",altExample:"“The bell rang, so we lined up.”",retryQ:"Which sentence is a compound sentence?",retryOpts:["When the bell rang, we lined up.","The bell rang, so we lined up.","Because the bell rang.","Running down the hall."],retryA:1,retryWhy:"“The bell rang, so we lined up” joins two independent clauses with ', so'."},
+   {q:"Which sentence is a complex sentence?",opts:["The wind blew hard.","The wind blew hard, and branches fell.","Because the wind blew hard, branches fell.","Branches fell the wind blew hard."],a:2,why:"It joins a dependent clause (“Because the wind blew hard”) with an independent clause (“branches fell”).",simpler:"Complex = one complete thought plus a dependent clause (often starting with when, because, or although).",altExample:"“We stayed inside when the thunder started.”",retryQ:"Which sentence has a dependent clause joined to a complete thought?",retryOpts:["Although we were tired, we kept reading.","We were tired and hungry.","The game ended at five.","Pack your folder."],retryA:0,retryWhy:"“Although we were tired” is a dependent clause attached to “we kept reading.”"},
+   {q:"What is missing from “Before the assembly started in the gym”?",opts:["A subject and predicate that finish a complete thought","A noun","A capital letter","A period"],a:0,why:"“Before the assembly started in the gym” is a dependent clause/fragment without a main clause.",simpler:"Even with a capital letter and period, a group of words isn't a complete sentence if the thought isn't finished.",altExample:"Add a main clause: “Before the assembly started in the gym, we found our seats.”",retryQ:"How do you make “Before the assembly started in the gym” a complete sentence?",retryOpts:["Add another 'before'.","Add a complete main thought like “we found our seats.”","Remove the space between words.","Change it to a question."],retryA:1,retryWhy:"Adding a complete main thought finishes the sentence."},
+   {q:"Which pair of words often introduces a dependent clause?",opts:["because and when","and and but","dog and ball","run and jump"],a:0,why:"Subordinating words like “because” and “when” introduce dependent clauses.",simpler:"Words like because, when, if, and although often signal a dependent clause.",altExample:"“When we arrived...” or “Because it rained...”",retryQ:"Which word often begins a dependent clause?",retryOpts:["although","and","so","table"],retryA:0,retryWhy:"“Although” frequently introduces a dependent clause."}
   ],
+  builder: {
+   title: "🧱 Sentence Builder Lab (Click Tiles to Combine)",
+   prompt: "Combine the ideas “The dog barked.” and “The mail carrier arrived.” Click tiles in order to build: The dog barked, and the mail carrier arrived.",
+   target: "The dog barked, and the mail carrier arrived.",
+   tiles: ["The dog barked,", "and", "the mail carrier arrived.", "because", "when"]
+  },
   writeHtml: `
-    <h2>✍️ Write It: Complete the thought</h2>
-    <p>Turn this sentence fragment into a clear, complete sentence—or combine it with a complete thought of your own.</p>
-    <div class="example"><strong>Sentence fragment</strong><p>Until the bus arrived at the corner</p></div>
-    <label for="writingResponse"><strong>Your complete sentence</strong></label>
-    <textarea id="writingResponse" placeholder="Write your complete sentence here..."></textarea>
-    <div class="tip"><strong>Self-check:</strong> Does your sentence express a complete thought? Did you use punctuation cleanly at the end?</div>
+    <h2>✍️ Write It: Combine two ideas</h2>
+    <p>Combine these two short sentences into one clear compound or complex sentence.</p>
+    <div class="example"><strong>Short sentences</strong><p>The rain stopped. We went outside to play.</p></div>
+    <label for="writingResponse"><strong>Your combined sentence</strong></label>
+    <textarea id="writingResponse" placeholder="Write your combined sentence here..."></textarea>
+    <div id="reExplainBox" class="re-explain-box hidden"></div>
+    <div class="tip"><strong>Self-check:</strong> Did you connect both ideas into a complete sentence without creating a run-on or comma splice?</div>
     <div class="action-row">
-      <button class="audio-btn" onclick="speakText('Turn the fragment Until the bus arrived at the corner into a clear, complete sentence.')">🔊 Listen to the directions</button>
+      <button class="audio-btn" onclick="speakText(currentSpeechText)">🔊 Listen</button>
+      <button class="audio-btn alt" onclick="explainCurrentAgain()">💡 Explain Again</button>
+      <button class="audio-btn" onclick="hearExampleSentence()">🗣️ Hear Sentence</button>
+    </div>
+    <div class="action-row">
       <button class="primary-btn" onclick="saveWriting()">Save my writing</button>
       <button class="secondary-action" onclick="showStep('try')">← Back to practice</button>
     </div>
     <div id="writingFeedback" aria-live="polite"></div>
   `,
   speech: {
-   learn:"What makes a complete sentence? It needs a subject and a predicate and expresses a complete thought.",
-   see:"Look at how clauses work together in clear sentences.",
-   try:"Try it. Choose the best answer about sentences and clauses.",
-   write:"Turn the sentence fragment into a complete sentence."
-  }
+   learn:"An independent clause can stand alone, while a dependent clause starts with words like when, because, or although.",
+   see:"Compare how two short ideas can form a compound sentence or a complex sentence.",
+   try:"Answer the practice question and use the sentence builder tiles.",
+   write:"Combine the two short sentences into one clear complete sentence."
+  },
+  reExplain: {
+   learn:"An independent clause is like a standalone sentence. A dependent clause starts with a hook word like 'when' or 'because' so it needs a main sentence to lean on.",
+   see:"For a compound sentence, join two full thoughts with a comma and a connector like 'and' or 'so.' For a complex sentence, use a word like 'when' or 'although.'",
+   try:"Check whether the words can stand alone as a full sentence or need more information to finish the thought.",
+   write:"Try starting with 'When the rain stopped,' or joining with ', so we went outside to play.'"
+  },
+  sampleSentence: "The dog barked when the mail carrier arrived."
  },
  repair: {
   eyebrow: "REPAIR WORKSHOP • MODULE 3",
   title: "Fixing Grammar & Sentence Problems",
-  subtitle: "Spot run-ons, fragments, unclear pronouns, and comma splices—and repair them cleanly.",
+  subtitle: "Diagnose fragments, run-ons, comma splices, and vague pronouns—and repair them.",
   learnHtml: `
-    <h2>🛠️ How to spot common sentence repairs</h2>
-    <p>Good writers read their drafts with a careful eye for <strong>run-on sentences</strong>, <strong>comma splices</strong>, and <strong>unclear pronouns</strong> that can confuse a reader.</p>
+    <h2>🛠️ Diagnosis before repair</h2>
+    <p>Before fixing a sentence, figure out <strong>what is wrong</strong>: is it a <strong>fragment</strong> (incomplete thought), a <strong>comma splice / run-on</strong> (two full thoughts joined without proper connection), or a <strong>vague pronoun</strong> (unclear reference)?</p>
     <div class="example">
-      <p><strong>Run-on / comma splice:</strong> <span class="word-repair">Noah studied for the quiz, he didn't forget a single rule.</span></p>
-      <p><strong>Repaired:</strong> <span class="word-repair">Noah studied for the quiz, so</span> he didn't forget a single rule.</p>
+      <p><strong>Comma splice:</strong> <span class="word-repair">Noah studied for the quiz, he didn't miss a rule.</span></p>
+      <p><strong>Repair:</strong> <span class="word-repair">Noah studied for the quiz, so</span> he didn't miss a rule.</p>
     </div>
-    <button class="audio-btn" onclick="speakText('Good writers spot run-on sentences, comma splices, and unclear pronouns. For example, change Noah studied for the quiz, he didn’t forget a single rule to Noah studied for the quiz, so he didn’t forget a single rule.')">🔊 Listen to the explanation</button>
-    <h3>Watch out for unclear pronouns</h3>
-    <p>If two people or things are named and a pronoun could mean either one, the sentence needs a clearer noun or a reworded pronoun.</p>
-    <div class="example">
-      <p><strong>Unclear:</strong> <span class="word-repair">Tessa told Maya that her locker was jammed.</span> (Whose locker—Tessa's or Maya's?)</p>
-      <p><strong>Clearer:</strong> <span class="word-repair">Tessa told Maya, “Your locker is jammed.”</span></p>
+    <div id="reExplainBox" class="re-explain-box hidden"></div>
+    <div class="action-row">
+      <button class="audio-btn" onclick="speakText(currentSpeechText)">🔊 Listen</button>
+      <button class="audio-btn alt" onclick="explainCurrentAgain()">💡 Explain Again</button>
+      <button class="audio-btn" onclick="hearExampleSentence()">🗣️ Hear Sentence</button>
     </div>
-    <div class="tip"><strong>Repair rule of thumb:</strong> Read your sentence out loud. If you run out of breath without a pause or get stuck wondering "who?" or "what?", it's ready for repair.</div>
     <div class="action-row"><button class="primary-btn" onclick="showStep('see')">Continue to See It →</button></div>
   `,
   seeHtml: `
-    <h2>👀 See before-and-after repairs</h2>
-    <p>Compare each broken draft with a clean repair.</p>
-    <div class="example"><strong>Repair 1: Comma splice → Two sentences</strong><p><strong>Before:</strong> <span class="word-repair">The bell rang, everyone headed to lunch.</span></p><p><strong>After:</strong> <span class="word-repair">The bell rang. Everyone</span> headed to lunch.</p></div>
-    <div class="example"><strong>Repair 2: Fragment → Connected to main idea</strong><p><strong>Before:</strong> <span class="word-repair">Hoping to beat the rain home.</span></p><p><strong>After:</strong> <span class="word-repair">We pedaled faster, hoping</span> to beat the rain home.</p></div>
-    <div class="example"><strong>Repair 3: Unclear pronoun → Specific noun</strong><p><strong>Before:</strong> <span class="word-repair">The pitcher threw to the catcher, and he dropped it.</span> (Who is <em>he</em>?)</p><p><strong>After:</strong> <span class="word-repair">The pitcher threw to the catcher, and the catcher</span> dropped it.</p></div>
-    <button class="audio-btn" onclick="speakText('Before: The bell rang, everyone headed to lunch. After: The bell rang. Everyone headed to lunch.')">🔊 Hear the examples</button>
+    <h2>👀 See common problems & clean repairs</h2>
+    <p>Notice how naming the problem points straight to the fix.</p>
+    <div class="example"><strong>Comma splice</strong><p><span class="word-repair">The bell rang, everyone packed up.</span> → <span class="word-repair">The bell rang. Everyone</span> packed up.</p></div>
+    <div class="example"><strong>Fragment</strong><p><span class="word-repair">Because we missed the bus.</span> → <span class="word-repair">Because we missed the bus,</span> we walked home.</p></div>
+    <div class="example"><strong>Vague pronoun</strong><p><span class="word-repair">Tessa told Maya that her locker was stuck.</span> → <span class="word-repair">Tessa told Maya, “Your locker is stuck.”</span></p></div>
+    <div id="reExplainBox" class="re-explain-box hidden"></div>
+    <div class="action-row">
+      <button class="audio-btn" onclick="speakText(currentSpeechText)">🔊 Listen</button>
+      <button class="audio-btn alt" onclick="explainCurrentAgain()">💡 Explain Again</button>
+      <button class="audio-btn" onclick="hearExampleSentence()">🗣️ Hear Sentence</button>
+    </div>
     <div class="action-row"><button class="secondary-action" onclick="showStep('learn')">← Back</button><button class="primary-btn" onclick="showStep('try')">Try It →</button></div>
   `,
-  tryTitle: "🧪 Try It: Grammar repair bench",
-  tryIntro: "Pick the best repair for each problem sentence. Try again anytime to learn why.",
+  tryTitle: "🧪 Try It: Repair bench",
+  tryIntro: "Identify and repair each problem sentence. If you miss one, you'll get a simpler explanation and a similar retry.",
   practiceItems: [
-   {q:"How can you fix this comma splice? “We finished our notes, we started the review.”",opts:["We finished our notes we started the review.","We finished our notes, and we started the review.","Because we finished our notes, we started the review?","Finished our notes, we started the review."],a:1,why:"Joining two complete sentences with a comma and coordinating conjunction (“, and”) fixes the comma splice."},
-   {q:"What problem is in “Walking down the hall with a heavy backpack”?",opts:["It is a sentence fragment.","It has a misspelled word.","It uses too many commas.","It has a plural subject error."],a:0,why:"“Walking down the hall with a heavy backpack” lacks a main subject-verb sentence structure and can't stand alone."},
-   {q:"Which revision makes “Carlos gave Liam his notebook” clearest if the notebook belongs to Liam?",opts:["Carlos gave Liam his notebook.","Carlos gave Liam Liam's notebook.","His notebook gave Carlos to Liam.","Carlos gave his notebook."],a:1,why:"Replacing “his” with “Liam's” removes any doubt about whose notebook it is."},
-   {q:"Which sentence is a run-on because two full thoughts are smashed together with no joiner or punctuation?",opts:["The storm passed, so the sun came out.","When the storm passed, the sun came out.","The storm passed the sun came out.","The storm passed. The sun came out."],a:2,why:"“The storm passed the sun came out” fuses two independent clauses without punctuation or a connecting word."},
-   {q:"Which repair fixes “After the assembly ended. Because everyone was hungry.”?",opts:["After the assembly ended, everyone was hungry because they were.","Everyone was hungry after the assembly ended.","Because everyone was hungry. After the assembly ended.","After the assembly ended everyone was hungry."],a:1,why:"“Everyone was hungry after the assembly ended.” forms a single, complete, clear sentence with no fragments."}
+   {q:"What is wrong with “Because the students were late.”?",opts:["It is a fragment.","It is a run-on.","It is a complete sentence.","It has a possessive pronoun error."],a:0,why:"“Because the students were late.” starts with “Because” and lacks a main clause, making it a fragment.",simpler:"If a sentence starts with 'Because' and stops before telling what happened, it is a fragment.",altExample:"“When the game ended.” is also a fragment.",retryQ:"What problem is in “When the storm started on Tuesday.”?",retryOpts:["Fragment","Run-on","Complete sentence","Pronoun error"],retryA:0,retryWhy:"“When the storm started on Tuesday.” is an incomplete dependent clause (fragment)."},
+   {q:"How do you fix the comma splice in “We finished our notes, we started the review.”?",opts:["We finished our notes we started the review.","We finished our notes, and we started the review.","Because we finished our notes, we started the review?","Finished our notes, we started."],a:1,why:"A comma alone cannot join two complete sentences; adding “and” after the comma repairs the comma splice.",simpler:"Two complete sentences joined with just a comma need a period, a semicolon, or a comma plus a joining word like 'and' or 'so.'",altExample:"“The bell rang, so we stood up.”",retryQ:"Which repair fixes “I forgot my folder, I went back for it.”?",retryOpts:["I forgot my folder I went back for it.","I forgot my folder, so I went back for it.","Forgot my folder, I went back.","Because I forgot my folder."],retryA:1,retryWhy:"Adding “so” after the comma properly joins the two complete sentences."},
+   {q:"Which revision fixes the unclear pronoun in “Carlos gave Liam his notebook” (meaning Liam's notebook)?",opts:["Carlos gave Liam his notebook.","Carlos gave Liam Liam's notebook.","His notebook gave Carlos.","Carlos gave his notebook."],a:1,why:"Using “Liam's” makes ownership clear instead of leaving “his” ambiguous.",simpler:"When two boys are named and 'his' could mean either one, use the specific name.",altExample:"“Ben thanked Owen for Owen's help.”",retryQ:"In “Ava told Zoe that her water bottle was on the bench,” how can you make “her” clearer if it means Zoe's?",retryOpts:["Ava told Zoe that Zoe's water bottle was on the bench.","Ava told Zoe her water bottle.","Her water bottle told Ava.","Ava told Zoe."],retryA:0,retryWhy:"Naming “Zoe's” removes confusion between Ava and Zoe."},
+   {q:"Which sentence is a run-on because two complete thoughts have no punctuation or joiner between them?",opts:["The lights flickered, so we paused.","When the lights flickered, we paused.","The lights flickered we paused.","The lights flickered. We paused."],a:2,why:"“The lights flickered we paused” runs two independent clauses together with no punctuation or conjunction.",simpler:"A run-on mashes two complete thoughts together without separating or connecting them properly.",altExample:"“The bell rang we left.” is a run-on.",retryQ:"Which group of words is a run-on sentence?",retryOpts:["The rain stopped we went out.","Because the rain stopped, we went out.","The rain stopped. We went out.","After the rain stopped"],retryA:0,retryWhy:"“The rain stopped we went out” joins two complete thoughts without punctuation or a conjunction."},
+   {q:"Which sentence repairs “After the assembly ended. Because everyone was hungry.”?",opts:["Everyone was hungry after the assembly ended.","After the assembly ended everyone was hungry.","Because everyone was hungry. After the assembly ended.","After the assembly ended, because everyone was hungry."],a:0,why:"“Everyone was hungry after the assembly ended.” makes one clear, complete sentence.",simpler:"Combine the pieces into one smooth sentence with a clear subject and predicate.",altExample:"“We ate lunch after the assembly ended.”",retryQ:"Which choice is a clean, complete sentence?",retryOpts:["Because we were ready.","We were ready for the quiz.","Ready for the quiz.","When we were ready"],retryA:1,retryWhy:"“We were ready for the quiz.” is a complete sentence."}
   ],
   writeHtml: `
-    <h2>✍️ Write It: Fix the broken sentence</h2>
-    <p>Rewrite this sentence so it is clear, complete, and properly punctuated.</p>
+    <h2>✍️ Write It: Repair the sentence</h2>
+    <p>Repair this sentence so it is clear, complete, and free of comma splices or fragments.</p>
     <div class="example"><strong>Needs repair</strong><p>The movie started late, we still made it home before midnight.</p></div>
     <label for="writingResponse"><strong>Your repaired sentence</strong></label>
     <textarea id="writingResponse" placeholder="Write your repaired sentence here..."></textarea>
-    <div class="tip"><strong>Self-check:</strong> Did you fix the comma splice (for example, using a period, a semicolon, or a comma + conjunction like <em>but</em> or <em>yet</em>)? Does it read smoothly?</div>
+    <div id="reExplainBox" class="re-explain-box hidden"></div>
+    <div class="tip"><strong>Self-check:</strong> Did you fix the comma splice (for example, using a period or a comma + conjunction like <em>but</em> or <em>yet</em>)?</div>
     <div class="action-row">
-      <button class="audio-btn" onclick="speakText('Repair this sentence: The movie started late, we still made it home before midnight.')">🔊 Listen to the directions</button>
+      <button class="audio-btn" onclick="speakText(currentSpeechText)">🔊 Listen</button>
+      <button class="audio-btn alt" onclick="explainCurrentAgain()">💡 Explain Again</button>
+      <button class="audio-btn" onclick="hearExampleSentence()">🗣️ Hear Sentence</button>
+    </div>
+    <div class="action-row">
       <button class="primary-btn" onclick="saveWriting()">Save my writing</button>
       <button class="secondary-action" onclick="showStep('try')">← Back to practice</button>
     </div>
     <div id="writingFeedback" aria-live="polite"></div>
   `,
   speech: {
-   learn:"How do we repair grammar problems? Look for run-ons, comma splices, fragments, and unclear pronouns.",
-   see:"See how each broken sentence is repaired into a clear sentence.",
-   try:"Try it. Choose the best repair for each sentence.",
+   learn:"Check whether a sentence problem is a fragment, a comma splice or run-on, or an unclear pronoun.",
+   see:"See how each problem is diagnosed and repaired into a clear sentence.",
+   try:"Choose the best repair and try the misconception retry if you miss one.",
    write:"Rewrite the sentence to fix the comma splice cleanly."
-  }
+  },
+  reExplain: {
+   learn:"First ask: is it missing a full thought (fragment), smashing two full thoughts together (run-on/comma splice), or leaving 'he/she/his' unclear?",
+   see:"Look at the 'before' sentence and notice what is missing or doubled up before looking at the fix.",
+   try:"If you missed a question, read the simpler tip and try the matching example right below it.",
+   write:"Try changing the comma to a period or writing ', yet we still made it home before midnight.'"
+  },
+  sampleSentence: "The movie started late, yet we still made it home before midnight."
  }
 };
 
 let state = loadState();
 let currentModuleId = "pronoun";
 let practiceIndex = 0, practiceCorrect = 0, selectedOption = null, answered = false;
+let retryMode = false, retrySelected = null, retryAnswered = false;
+let selectedSortCard = null, sortAnswers = {};
+let builtTiles = [], builderFeedback = "";
 let currentStep = "learn";
 let currentSpeechText = "Welcome to the Grammar Lab. Choose a learning station to begin.";
 
@@ -447,6 +537,9 @@ function openModule(id="pronoun"){
  const modData=moduleContent[id]||moduleContent.pronoun;
  currentModuleId=id in moduleContent?id:"pronoun";
  practiceIndex=0;practiceCorrect=0;selectedOption=null;answered=false;
+ retryMode=false;retrySelected=null;retryAnswered=false;
+ selectedSortCard=null;sortAnswers={};
+ builtTiles=[];builderFeedback="";
  showView("moduleView");
  document.getElementById("moduleEyebrow").textContent=modData.eyebrow;
  document.getElementById("moduleTitle").textContent=modData.title;
@@ -461,6 +554,8 @@ function openModule(id="pronoun"){
    <div id="practiceQuestion"></div>
    <div id="practiceFeedback" aria-live="polite"></div>
    <div class="action-row" id="practiceActions"></div>
+   <div id="interactiveLabArea"></div>
+   <div id="reExplainBox" class="re-explain-box hidden"></div>
  `;
  document.getElementById("writePanel").innerHTML=modData.writeHtml;
  const savedDraft=state.writings[currentModuleId]||"";
@@ -480,13 +575,32 @@ function showStep(step){
  currentStep=step;
  const modData=moduleContent[currentModuleId]||moduleContent.pronoun;
  ["learn","see","try","write"].forEach(s=>{
-  document.getElementById(s+"Panel").classList.toggle("hidden",s!==step);
+  const panel=document.getElementById(s+"Panel");
+  panel.classList.toggle("hidden",s!==step);
+  const box=panel.querySelector("#reExplainBox");
+  if(box){box.classList.add("hidden");box.innerHTML="";}
   const el=document.getElementById("step"+s.charAt(0).toUpperCase()+s.slice(1));
   el.classList.toggle("current",s===step);
  });
- if(step==="try")renderPractice();
+ if(step==="try"){renderPractice();renderInteractiveLab();}
  currentSpeechText=(modData.speech && modData.speech[step])||"";
  window.scrollTo({top:document.querySelector(".module-hero").offsetTop-75,behavior:"smooth"});
+}
+function explainCurrentAgain(){
+ const modData=moduleContent[currentModuleId]||moduleContent.pronoun;
+ const text=(modData.reExplain && modData.reExplain[currentStep])||"Let's break it down one step at a time using a clear example.";
+ const activePanel=document.getElementById(currentStep+"Panel");
+ const box=activePanel ? activePanel.querySelector("#reExplainBox") : null;
+ if(box){
+  box.innerHTML=`<strong>💡 Simpler explanation:</strong> ${escapeHtml(text)}`;
+  box.classList.remove("hidden");
+ }
+ speakText(text);
+}
+function hearExampleSentence(){
+ const modData=moduleContent[currentModuleId]||moduleContent.pronoun;
+ const sentence=modData.sampleSentence||"Maya has a puppy. She takes it for a walk.";
+ speakText(sentence);
 }
 function renderPractice(){
  const modData=moduleContent[currentModuleId]||moduleContent.pronoun;
@@ -501,9 +615,31 @@ function renderPractice(){
  document.getElementById("practiceCount").textContent=`Question ${practiceIndex+1} of ${items.length}`;
  document.getElementById("practiceScore").textContent=practiceCorrect+" correct";
  document.getElementById("practiceBar").style.width=(practiceIndex/items.length*100)+"%";
- document.getElementById("practiceQuestion").innerHTML=`<div class="question">${item.q}</div><div class="options">${item.opts.map((o,i)=>`<button class="option ${selectedOption===i?'selected':''}" onclick="chooseOption(${i})" ${answered?'disabled':''}><span>${String.fromCharCode(65+i)}.</span> ${escapeHtml(o)}</button>`).join("")}</div>`;
- document.getElementById("practiceFeedback").innerHTML="";
- document.getElementById("practiceActions").innerHTML=answered?'<button class="primary-btn" onclick="nextPractice()">Next question →</button>':'<button class="primary-btn" id="checkPractice" onclick="checkPractice()" disabled>Check answer</button>';
+
+ if(retryMode){
+  document.getElementById("practiceQuestion").innerHTML=`
+    <div class="re-explain-box">
+      <strong>💡 Simpler breakdown:</strong> ${escapeHtml(item.simpler)}<br>
+      <span class="small">Another example: ${escapeHtml(item.altExample)}</span>
+    </div>
+    <div class="question">Try a similar one: ${escapeHtml(item.retryQ)}</div>
+    <div class="options">${item.retryOpts.map((o,i)=>`<button class="option ${retrySelected===i?'selected':''}" onclick="chooseRetryOption(${i})" ${retryAnswered?'disabled':''}><span>${String.fromCharCode(65+i)}.</span> ${escapeHtml(o)}</button>`).join("")}</div>`;
+  document.getElementById("practiceFeedback").innerHTML=retryAnswered?`<div class="feedback ${retrySelected===item.retryA?'good':'try'}"><strong>${retrySelected===item.retryA?'Nice work!':'Good try.'}</strong> ${escapeHtml(item.retryWhy)}</div>`:"";
+  document.getElementById("practiceActions").innerHTML=retryAnswered
+   ?'<button class="primary-btn" onclick="finishRetryStep()">Back to main question →</button>'
+   :'<button class="primary-btn" id="checkRetry" onclick="checkRetry()" disabled>Check similar try</button>';
+  return;
+ }
+
+ document.getElementById("practiceQuestion").innerHTML=`<div class="question">${escapeHtml(item.q)}</div><div class="options">${item.opts.map((o,i)=>`<button class="option ${selectedOption===i?'selected':''}" onclick="chooseOption(${i})" ${answered?'disabled':''}><span>${String.fromCharCode(65+i)}.</span> ${escapeHtml(o)}</button>`).join("")}</div>`;
+ document.getElementById("practiceFeedback").innerHTML=answered?`<div class="feedback ${selectedOption===item.a?'good':'try'}"><strong>${selectedOption===item.a?'That’s right!':'Let’s look closely at why.'}</strong> ${escapeHtml(item.why)}</div>`:"";
+ if(!answered){
+  document.getElementById("practiceActions").innerHTML='<button class="primary-btn" id="checkPractice" onclick="checkPractice()" disabled>Check answer</button>';
+ }else if(selectedOption===item.a){
+  document.getElementById("practiceActions").innerHTML='<button class="primary-btn" onclick="nextPractice()">Next question →</button>';
+ }else{
+  document.getElementById("practiceActions").innerHTML='<button class="primary-btn" onclick="startSimilarRetry()">Try a simpler example & similar question →</button><button class="secondary-action" onclick="nextPractice()">Next question →</button>';
+ }
 }
 function chooseOption(i){if(answered)return;selectedOption=i;renderPractice();document.getElementById("checkPractice").disabled=false;}
 function checkPractice(){
@@ -511,20 +647,113 @@ function checkPractice(){
  const modData=moduleContent[currentModuleId]||moduleContent.pronoun;
  const item=modData.practiceItems[practiceIndex];answered=true;
  const good=selectedOption===item.a;if(good)practiceCorrect++;
+ renderPractice();
  document.querySelectorAll("#practiceQuestion .option").forEach((b,i)=>{
   b.disabled=true;if(i===item.a)b.classList.add("correct");else if(i===selectedOption&&!good)b.classList.add("wrong");
  });
- document.getElementById("practiceFeedback").innerHTML=`<div class="feedback ${good?'good':'try'}"><strong>${good?'That’s right!':'Good try. Let’s learn from it.'}</strong><br>${item.why}</div>`;
  document.getElementById("practiceScore").textContent=practiceCorrect+" correct";
- document.getElementById("practiceActions").innerHTML='<button class="primary-btn" onclick="nextPractice()">Next question →</button>';
 }
-function nextPractice(){practiceIndex++;selectedOption=null;answered=false;renderPractice();}
-function restartPractice(){practiceIndex=0;practiceCorrect=0;selectedOption=null;answered=false;renderPractice();}
+function startSimilarRetry(){retryMode=true;retrySelected=null;retryAnswered=false;renderPractice();}
+function chooseRetryOption(i){if(retryAnswered)return;retrySelected=i;renderPractice();document.getElementById("checkRetry").disabled=false;}
+function checkRetry(){
+ if(retrySelected===null)return;
+ const modData=moduleContent[currentModuleId]||moduleContent.pronoun;
+ const item=modData.practiceItems[practiceIndex];retryAnswered=true;
+ renderPractice();
+ document.querySelectorAll("#practiceQuestion .option").forEach((b,i)=>{
+  b.disabled=true;if(i===item.retryA)b.classList.add("correct");else if(i===retrySelected&&retrySelected!==item.retryA)b.classList.add("wrong");
+ });
+}
+function finishRetryStep(){retryMode=false;retrySelected=null;retryAnswered=false;nextPractice();}
+function nextPractice(){practiceIndex++;selectedOption=null;answered=false;retryMode=false;retrySelected=null;retryAnswered=false;renderPractice();}
+function restartPractice(){practiceIndex=0;practiceCorrect=0;selectedOption=null;answered=false;retryMode=false;retrySelected=null;retryAnswered=false;renderPractice();}
+
+function renderInteractiveLab(){
+ const area=document.getElementById("interactiveLabArea");
+ if(!area)return;
+ const modData=moduleContent[currentModuleId]||moduleContent.pronoun;
+ if(currentModuleId==="pronoun" && modData.sorter){
+  const s=modData.sorter;
+  area.innerHTML=`
+   <div class="lab-box">
+     <h3>${escapeHtml(s.title)}</h3>
+     <p class="small">${escapeHtml(s.prompt)}</p>
+     <div class="tile-row">
+       ${s.cards.map(c=>{
+        const pickedClass=selectedSortCard===c.id?"picked":"";
+        const status=sortAnswers[c.id]?` [${sortAnswers[c.id]}]`:'';
+        return `<button type="button" class="tile-btn ${pickedClass}" onclick="pickSortCard('${c.id}')">${escapeHtml(c.text)} (<em>${escapeHtml(c.pronoun)}</em>)${escapeHtml(status)}</button>`;
+       }).join("")}
+     </div>
+     <div class="bucket-row">
+       ${s.buckets.map(b=>`<button type="button" class="bucket-btn" onclick="assignSortBucket('${b}')">Bucket: <strong>${escapeHtml(b)}</strong></button>`).join("")}
+     </div>
+     <div id="sortFeedback" class="small"></div>
+   </div>`;
+ }else if(currentModuleId==="sentence" && modData.builder){
+  const b=modData.builder;
+  area.innerHTML=`
+   <div class="lab-box">
+     <h3>${escapeHtml(b.title)}</h3>
+     <p class="small">${escapeHtml(b.prompt)}</p>
+     <div class="tile-row">
+       ${b.tiles.map((t,idx)=>`<button type="button" class="tile-btn" onclick="addBuilderTile(${idx})">${escapeHtml(t)}</button>`).join("")}
+     </div>
+     <div class="built-zone" id="builtSentenceDisplay">${builtTiles.length?escapeHtml(builtTiles.join(" ")):"Click tiles above to build your sentence..."}</div>
+     <div class="action-row">
+       <button type="button" class="primary-btn" onclick="checkBuiltSentence()">Check combined sentence</button>
+       <button type="button" class="secondary-action" onclick="clearBuiltSentence()">Clear tiles</button>
+     </div>
+     <div id="builderFeedback"></div>
+   </div>`;
+  if(builderFeedback)document.getElementById("builderFeedback").innerHTML=builderFeedback;
+ }else{
+  area.innerHTML="";
+ }
+}
+function pickSortCard(id){
+ selectedSortCard=id;
+ const s=moduleContent.pronoun.sorter;
+ const card=s.cards.find(x=>x.id===id);
+ renderInteractiveLab();
+ document.getElementById("sortFeedback").innerHTML=card?`Selected “${escapeHtml(card.pronoun)}” in <em>${escapeHtml(card.text)}</em>. Now click a bucket below.`:"";
+}
+function assignSortBucket(bucket){
+ if(!selectedSortCard){document.getElementById("sortFeedback").innerHTML="Click a pronoun sentence card first.";return;}
+ const s=moduleContent.pronoun.sorter;
+ const card=s.cards.find(x=>x.id===selectedSortCard);
+ if(!card)return;
+ sortAnswers[card.id]=bucket;
+ const good=card.type===bucket;
+ selectedSortCard=null;
+ renderInteractiveLab();
+ document.getElementById("sortFeedback").innerHTML=good
+  ?`<span style="color:#216743;font-weight:700">✓ “${escapeHtml(card.pronoun)}” is a ${escapeHtml(bucket)} pronoun!</span>`
+  :`<span style="color:#79591d;font-weight:700">Not quite—in “${escapeHtml(card.text)}”, “${escapeHtml(card.pronoun)}” is a ${escapeHtml(card.type)} pronoun.</span>`;
+}
+function addBuilderTile(idx){
+ const b=moduleContent.sentence.builder;
+ builtTiles.push(b.tiles[idx]);
+ builderFeedback="";
+ renderInteractiveLab();
+}
+function clearBuiltSentence(){builtTiles=[];builderFeedback="";renderInteractiveLab();}
+function checkBuiltSentence(){
+ const b=moduleContent.sentence.builder;
+ const attempt=builtTiles.join(" ").replace(/\s+,/g,",").trim();
+ if(attempt===b.target){
+  builderFeedback='<div class="feedback good"><strong>Great build!</strong> You formed the compound sentence “The dog barked, and the mail carrier arrived.”</div>';
+ }else{
+  builderFeedback=`<div class="feedback try"><strong>Current build:</strong> ${escapeHtml(attempt||"(empty)")}<br>Try starting with “The dog barked,” then “and”, then “the mail carrier arrived.”</div>`;
+ }
+ renderInteractiveLab();
+}
+
 function saveWriting(){
  const value=document.getElementById("writingResponse").value.trim();
  if(!value){document.getElementById("writingFeedback").innerHTML='<div class="feedback try">Write a sentence or two before saving your work.</div>';return;}
  state.writings[currentModuleId]=value;saveState();
- document.getElementById("writingFeedback").innerHTML='<div class="feedback good"><strong>Your writing has been saved on this device.</strong><br>Check your work: Did you check sentence clarity and meaning?</div>';
+ document.getElementById("writingFeedback").innerHTML='<div class="feedback good"><strong>Your writing has been saved on this device.</strong><br>Check your work: Did you check clarity and meaning?</div>';
 }
 function speakText(text){
  currentSpeechText=text;
