@@ -116,8 +116,9 @@ main{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
 .band-developing{background:#fdf2d7;color:#7d5612}
 .band-beginning{background:#fde9e8;color:#8e2f2f}
 .mastery-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
-.mastery-table th,.mastery-table td{border:1px solid var(--line);padding:9px 11px;text-align:left}
+.mastery-table th,.mastery-table td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
 .mastery-table th{background:#f2f6f9;font-weight:800}
+.model-hint{background:#eef7f2;border-left:3px solid var(--green);padding:6px 9px;border-radius:6px;margin-top:6px;font-size:12px;color:#1e5238}
 .context-card{border:1px solid #d4e0e7;background:#fff;border-radius:12px;padding:14px 16px;margin:12px 0}
 .context-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#356b84;background:#e8f3f8;padding:3px 8px;border-radius:8px;margin-bottom:6px}
 textarea{width:100%;min-height:105px;border:1px solid #cbd8df;border-radius:11px;padding:12px;resize:vertical}
@@ -200,8 +201,10 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
         📂 Load student report JSON
         <input type="file" accept=".json,application/json" style="display:none" onchange="importStudentReport(event)">
       </label>
+      <button class="secondary-action" onclick="toggleAnswerKey()">📝 Show / Hide Writing Answer Key</button>
       <button class="secondary-action" onclick="resetProgress()">Reset this browser's progress</button>
     </div>
+    <div id="writingAnswerKeyView" style="margin-top:14px"></div>
     <div id="currentDeviceWritingView" style="margin-top:14px"></div>
     <div id="importedReportView" class="hidden" style="margin-top:14px"></div>
     <p class="small">Teacher controls are a convenience feature, not password security. Student data stays in this browser unless a report is downloaded and shared.</p>
@@ -242,6 +245,93 @@ const modules = [
  {id:"reading",icon:"📖",title:"Grammar in Context",desc:"Edit texts, announcements, emails, and sports articles (Indiana 6.W.5, 6.W.6, 6.W.7, 6.RC.1, 6.RC.10).",accent:"#4d9295",tint:"#e6f3f2",ready:true},
  {id:"challenge",icon:"💡",title:"Challenge Bench",desc:"Stretch your skills with complex revision & multi-clause analysis (Indiana 6.W.6, 6.W.7, 6.W.5).",accent:"#657b9e",tint:"#eaf0f8",ready:true}
 ];
+
+const writingAnswerKey = {
+ pronoun:{
+  station:"Module 1: Pronoun Lab",
+  prompt:"Sam has a new skateboard. Sam rides the skateboard after school. Sam practices tricks in the driveway.",
+  samples:[
+   "Sam has a new skateboard. He rides it after school, and he practices tricks in the driveway.",
+   "Sam has a new skateboard. He rides it after school and practices tricks in the driveway."
+  ],
+  lookFor:"Replaces repeated 'Sam' with 'He' and 'the skateboard' with 'it' while keeping clear antecedents."
+ },
+ sentence:{
+  station:"Module 2: Sentence Lab",
+  prompt:"Combine: The rain stopped. We went outside to play.",
+  samples:[
+   "When the rain stopped, we went outside to play. (Complex)",
+   "The rain stopped, so we went outside to play. (Compound)"
+  ],
+  lookFor:"Joins both complete thoughts with either a subordinating conjunction (When/After/Because + comma) or a comma + FANBOYS (so/and)—no comma splice or run-on."
+ },
+ repair:{
+  station:"Module 3: Repair Workshop",
+  prompt:"Fix comma splice: The movie started late, we still made it home before midnight.",
+  samples:[
+   "The movie started late, yet we still made it home before midnight.",
+   "The movie started late, but we still made it home before midnight.",
+   "Although the movie started late, we still made it home before midnight.",
+   "The movie started late. We still made it home before midnight."
+  ],
+  lookFor:"Eliminates the comma splice using a comma + coordinating conjunction (but/yet), a subordinating conjunction (Although), a semicolon, or two separate sentences."
+ },
+ reading:{
+  station:"Module 6: Grammar in Context",
+  prompt:"Polish announcement: Because the science fair starts at six. Bring your display boards to the gym, Mr. Rivera and Ms. Chen will show you where to put it.",
+  samples:[
+   "Because the science fair starts at six, bring your display boards to the gym, and Mr. Rivera and Ms. Chen will show you where to put them.",
+   "The science fair starts at six. Bring your display boards to the gym, where Mr. Rivera and Ms. Chen will show you where to put them."
+  ],
+  lookFor:"1) Attaches 'Because the science fair starts at six' to a main clause (no fragment), 2) fixes the comma splice before 'Mr. Rivera', and 3) changes 'it' to plural 'them' to match 'display boards'."
+ },
+ challenge:{
+  station:"Module 7: Challenge Bench",
+  prompt:"Write an original compound-complex sentence (1+ dependent clause + 2+ independent clauses).",
+  samples:[
+   "Although the quiz looked tough at first, I read each question carefully, and I finished with time to spare.",
+   "When the final bell rang, Maya packed her backpack, and she hurried to catch the bus."
+  ],
+  lookFor:"Contains at least 1 dependent clause (starting with when, although, because, while, after, etc.) AND 2 complete independent clauses joined properly."
+ },
+ studio_complete:{
+  station:"Writing Studio — 1. Complete the Sentence",
+  prompt:"Finish starter: Although I was tired after practice, ___",
+  samples:[
+   "Although I was tired after practice, I still finished my reading log before dinner.",
+   "Although I was tired after practice, I packed my backpack for tomorrow."
+  ],
+  lookFor:"Adds a complete independent clause (subject + verb) after the comma so it is not a fragment."
+ },
+ studio_combine:{
+  station:"Writing Studio — 2. Combine the Sentences",
+  prompt:"Combine: The rain started suddenly. We moved our notebook under the awning.",
+  samples:[
+   "When the rain started suddenly, we moved our notebook under the awning.",
+   "The rain started suddenly, so we moved our notebook under the awning."
+  ],
+  lookFor:"Cleanly connects both clauses using a subordinating conjunction or comma + FANBOYS without a comma splice."
+ },
+ studio_change:{
+  station:"Writing Studio — 3. Change the Sentence",
+  prompt:"Clarify pronoun: Jordan told Noah that his project was ready to share.",
+  samples:[
+   "Jordan told Noah that Noah's project was ready to share.",
+   "Jordan told Noah that Jordan's project was ready to share.",
+   "Jordan told Noah, \"Your project is ready to share.\""
+  ],
+  lookFor:"Eliminates the ambiguous 'his' so the reader knows for sure whose project is ready."
+ },
+ studio_create:{
+  station:"Writing Studio — 4. Create Your Own",
+  prompt:"Write 1–2 original sentences using a clear pronoun or combined clause.",
+  samples:[
+   "We built the science model ourselves before the morning bell rang.",
+   "When Mia and I finished our notes, we shared them with our lab group."
+  ],
+  lookFor:"Original, complete sentence(s) with clear pronoun-antecedent agreement and proper end punctuation."
+ }
+};
 
 const writingStudioActivities = [
  {
@@ -836,6 +926,7 @@ let builtTiles = [], builderFeedback = "";
 let currentStep = "learn";
 let currentSpeechText = "Welcome to the Grammar Lab. Choose a learning station to begin.";
 let iconTapCount = 0, iconTapTimer = null;
+let showAnswerKey = true;
 
 function defaultState(){return {studentName:"",explored:[],practiceAttempts:0,practiceBest:0,writings:{},studioDrafts:{},studioChecks:{},checks:[],lastVisit:null};}
 function loadState(){
@@ -847,26 +938,68 @@ function loadState(){
 }
 function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){console.warn("Progress could not be saved in this browser.",e);}renderProgress();}
 
+function renderAnswerKeySection(){
+ const el=document.getElementById("writingAnswerKeyView");
+ if(!el)return;
+ if(!showAnswerKey){
+  el.innerHTML="";
+  return;
+ }
+ const entries=Object.values(writingAnswerKey);
+ el.innerHTML=`
+  <div class="lab-box">
+   <h3>📝 Correct Writing Samples & Grading Guide (Answer Key)</h3>
+   <p class="small">Use these model responses and look-for notes to compare against student writing.</p>
+   <table class="mastery-table">
+    <thead><tr><th style="width:24%">Station & Prompt</th><th style="width:42%">Sample Correct Responses</th><th>What to Look For</th></tr></thead>
+    <tbody>
+     ${entries.map(item=>`
+      <tr>
+       <td><strong>${escapeHtml(item.station)}</strong><br><span class="small">${escapeHtml(item.prompt)}</span></td>
+       <td>${item.samples.map(s=>`<div style="margin-bottom:5px">✓ ${escapeHtml(s)}</div>`).join("")}</td>
+       <td class="small">${escapeHtml(item.lookFor)}</td>
+      </tr>`).join("")}
+    </tbody>
+   </table>
+  </div>`;
+}
+
+function toggleAnswerKey(){
+ showAnswerKey=!showAnswerKey;
+ renderAnswerKeySection();
+}
+
 function renderWritingBreakdownHtml(writingsObj, studioDraftsObj, studioChecksObj){
  const w=writingsObj||{};
  const s=studioDraftsObj||{};
  const c=studioChecksObj||{};
- const moduleLabels={
-  pronoun:"Module 1: Pronoun Lab",
-  sentence:"Module 2: Sentence Lab",
-  repair:"Module 3: Repair Workshop",
-  reading:"Module 6: Grammar in Context",
-  challenge:"Module 7: Challenge Bench"
- };
- const modRows=Object.keys(moduleLabels)
+ const moduleKeys=["pronoun","sentence","repair","reading","challenge"];
+ const modRows=moduleKeys
   .filter(k=>w[k] && String(w[k]).trim())
-  .map(k=>`<tr><td><strong>${escapeHtml(moduleLabels[k])}</strong></td><td>${escapeHtml(w[k])}</td></tr>`);
+  .map(k=>{
+   const ref=writingAnswerKey[k];
+   return `<tr>
+    <td>
+     <strong>${escapeHtml(ref.station)}</strong>
+     <div class="model-hint"><strong>Model:</strong> ${escapeHtml(ref.samples[0])}<br><strong>Look for:</strong> ${escapeHtml(ref.lookFor)}</div>
+    </td>
+    <td>${escapeHtml(w[k])}</td>
+   </tr>`;
+  });
 
  const studioRows=writingStudioActivities
   .filter(act=>s[act.id] && String(s[act.id]).trim())
   .map(act=>{
    const checkedCount=(c[act.id]||[]).length;
-   return `<tr><td><strong>Writing Studio — ${escapeHtml(act.label)}</strong><br><span class="small">Checklist: ${checkedCount}/${act.checks.length} checked</span></td><td>${escapeHtml(s[act.id])}</td></tr>`;
+   const ref=writingAnswerKey["studio_"+act.id];
+   return `<tr>
+    <td>
+     <strong>Writing Studio — ${escapeHtml(act.label)}</strong><br>
+     <span class="small">Checklist: ${checkedCount}/${act.checks.length} checked</span>
+     <div class="model-hint"><strong>Model:</strong> ${escapeHtml(ref.samples[0])}<br><strong>Look for:</strong> ${escapeHtml(ref.lookFor)}</div>
+    </td>
+    <td>${escapeHtml(s[act.id])}</td>
+   </tr>`;
   });
 
  const allRows=[...modRows,...studioRows];
@@ -875,7 +1008,7 @@ function renderWritingBreakdownHtml(writingsObj, studioDraftsObj, studioChecksOb
  }
  return `
   <table class="mastery-table">
-   <thead><tr><th style="width:28%">Station / Prompt</th><th>Student Writing Response</th></tr></thead>
+   <thead><tr><th style="width:45%">Station / Prompt & Model Reference</th><th>Student Writing Response</th></tr></thead>
    <tbody>${allRows.join("")}</tbody>
   </table>`;
 }
@@ -885,8 +1018,8 @@ function renderCurrentDeviceWriting(){
  if(!el)return;
  el.innerHTML=`
   <div class="lab-box">
-   <h3>✍️ Saved Writing on This Device</h3>
-   <p class="small">Review student writing responses saved in this browser, or download/print the progress report to inspect a student's file.</p>
+   <h3>✍️ Saved Writing on This Device (Side-by-Side Check)</h3>
+   <p class="small">Each student entry appears alongside a model response and grading check.</p>
    ${renderWritingBreakdownHtml(state.writings,state.studioDrafts,state.studioChecks)}
   </div>`;
 }
@@ -898,6 +1031,7 @@ function toggleTeacherPanel(forceOpen){
  const shouldShow=typeof forceOpen==="boolean"?forceOpen:p.classList.contains("hidden");
  p.classList.toggle("hidden",!shouldShow);
  renderProgress();
+ renderAnswerKeySection();
  renderCurrentDeviceWriting();
  if(shouldShow)p.scrollIntoView({behavior:"smooth"});
 }
@@ -1353,6 +1487,7 @@ function downloadReport(){
   savedWriting:state.writings,
   studioDrafts:state.studioDrafts,
   studioChecks:state.studioChecks,
+  answerKeyReference:writingAnswerKey,
   note:"This report contains progress saved in this browser on this device."
  };
  const blob=new Blob([JSON.stringify(report,null,2)],{type:"application/json"});
@@ -1377,7 +1512,7 @@ function importStudentReport(event){
       <thead><tr><th>Skill</th><th>Result</th><th>Student Choice</th></tr></thead>
       <tbody>${(latest.details||[]).map(d=>`<tr><td>${escapeHtml(d.skill)}</td><td>${d.correct?'✓ Correct':'✗ Missed'}</td><td>${escapeHtml(d.chosen)}</td></tr>`).join("")}</tbody>
      </table>`:'<p class="small">No independent Mastery Check recorded in this file yet.</p>'}
-     <h4 style="margin-top:14px">✍️ Saved Writing Responses</h4>
+     <h4 style="margin-top:14px">✍️ Saved Writing Responses (Compared Against Model Samples)</h4>
      ${renderWritingBreakdownHtml(data.savedWriting,data.studioDrafts,data.studioChecks)}
     </div>`;
   }catch(err){
@@ -1394,7 +1529,7 @@ document.getElementById("studentName").addEventListener("input",e=>{state.studen
 document.addEventListener("keydown",e=>{
  if(e.altKey&&e.shiftKey&&e.key.toLowerCase()==="t"){e.preventDefault();toggleTeacherPanel();}
 });
-renderStations();renderProgress();renderCurrentDeviceWriting();
+renderStations();renderProgress();renderAnswerKeySection();renderCurrentDeviceWriting();
 </script>
 </body>
 </html>
