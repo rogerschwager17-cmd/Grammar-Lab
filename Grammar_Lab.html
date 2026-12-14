@@ -18,7 +18,7 @@ button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 .topbar{background:var(--navy);color:white;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #10233030}
 .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.3px}
-.brand-icon{width:40px;height:40px;border-radius:12px;background:#f0b84e;color:#172b3a;display:grid;place-items:center;font-size:22px}
+.brand-icon{width:40px;height:40px;border-radius:12px;background:#f0b84e;color:#172b3a;display:grid;place-items:center;font-size:22px;user-select:none}
 .brand small{display:block;font-size:11px;font-weight:500;opacity:.75;letter-spacing:1.1px}
 .top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .top-actions button,.secondary-btn{border:1px solid #ffffff45;background:#ffffff12;color:white;border-radius:10px;padding:8px 12px;font-weight:700}
@@ -54,6 +54,7 @@ main{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
 .pill.soon{background:#f0f2f3;color:#657681}
 .note{background:#fff8e9;border:1px solid #f0dfb8;border-radius:14px;padding:14px 16px;color:#72551e;font-size:13px;margin-top:18px}
 .footer{color:#71818c;text-align:center;font-size:12px;margin:30px 0 0}
+.teacher-link{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;padding:0;cursor:pointer}
 .view{display:none}.view.active{display:block}
 .back-btn{border:0;background:transparent;color:#2c6c9d;font-weight:800;padding:6px 0;margin-bottom:12px}
 .module-hero{background:linear-gradient(120deg,#e7f2f8,#f3f8fa);border:1px solid #d7e7ee;border-radius:20px;padding:23px;margin-bottom:18px}
@@ -147,8 +148,8 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 <body>
 <header class="topbar">
   <div class="brand">
-    <div class="brand-icon">⚗️</div>
-    <div>THE GRAMMAR LAB<small>GRADE 6 ELA • INDIANA 6.W.6</small></div>
+    <div class="brand-icon" onclick="handleIconTap()" title="Tap 3 times for Teacher Controls">⚗️</div>
+    <div>THE GRAMMAR LAB<small>GRADE 6 ELA • INDIANA 6.W.6 • 6.W.7 • 6.W.5</small></div>
   </div>
   <div class="top-actions">
     <button type="button" onclick="goHome()">⌂ Home</button>
@@ -186,7 +187,7 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
   <div class="note"><strong>Lab tip:</strong> It's okay to make mistakes here. Use the examples, listen to the explanations, and try again. That's how learning happens!</div>
   <div id="teacherPanel" class="teacher-panel hidden">
     <h2>🔧 Teacher Controls</h2>
-    <p class="small">This section is hidden from the normal student view. Press Ctrl + Shift + T to open or close it.</p>
+    <p class="small">This section is hidden from the normal student view. Press <strong>Alt + Shift + T</strong> (or tap the ⚗️ icon 3 times) to open or close it.</p>
     <div class="stat-grid">
       <div class="stat"><strong id="teacherStudent">—</strong><span class="small">Student / ID</span></div>
       <div class="stat"><strong id="teacherModules">0 / 7</strong><span class="small">Modules explored</span></div>
@@ -201,10 +202,11 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
       </label>
       <button class="secondary-action" onclick="resetProgress()">Reset this browser's progress</button>
     </div>
+    <div id="currentDeviceWritingView" style="margin-top:14px"></div>
     <div id="importedReportView" class="hidden" style="margin-top:14px"></div>
     <p class="small">Teacher controls are a convenience feature, not password security. Student data stays in this browser unless a report is downloaded and shared.</p>
   </div>
-  <div class="footer">Standalone learning tool • No account required • Progress stays on this device</div>
+  <div class="footer">Standalone learning tool • No account required • Progress stays on this device • <button type="button" class="teacher-link" onclick="toggleTeacherPanel()">Teacher</button></div>
 </section>
 
 <section id="moduleView" class="view">
@@ -233,12 +235,12 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 const STORAGE_KEY = "grammar_lab_grade6_v1";
 const modules = [
  {id:"pronoun",icon:"🔬",title:"Pronoun Lab",desc:"Investigate pronouns, antecedents, and pronoun types (Indiana 6.W.6a).",accent:"#3984c6",tint:"#e7f2fb",ready:true},
- {id:"sentence",icon:"🧩",title:"Sentence Lab",desc:"Analyze clauses and build clear sentence structures (Indiana 6.W.6b).",accent:"#299b70",tint:"#e6f5ed",ready:true},
- {id:"repair",icon:"🛠️",title:"Repair Workshop",desc:"Find and fix fragments, run-ons, comma splices, and unclear pronouns.",accent:"#d69b35",tint:"#fbf2df",ready:true},
- {id:"writing",icon:"✍️",title:"Writing Studio",desc:"Complete, combine, change, and create sentences with self-checks.",accent:"#8964b5",tint:"#f1eafa",ready:true},
- {id:"mastery",icon:"🏆",title:"Mastery Center",desc:"Independent no-hint checks across Levels 1–4 with skill breakdown.",accent:"#c46c87",tint:"#faeaf0",ready:true},
- {id:"reading",icon:"📖",title:"Grammar in Context",desc:"Edit texts, announcements, emails, and sports articles.",accent:"#4d9295",tint:"#e6f3f2",ready:true},
- {id:"challenge",icon:"💡",title:"Challenge Bench",desc:"Stretch your skills with complex revision & multi-clause analysis.",accent:"#657b9e",tint:"#eaf0f8",ready:true}
+ {id:"sentence",icon:"🧩",title:"Sentence Lab",desc:"Analyze clauses and punctuate compound & complex sentences (Indiana 6.W.6b, 6.W.7).",accent:"#299b70",tint:"#e6f5ed",ready:true},
+ {id:"repair",icon:"🛠️",title:"Repair Workshop",desc:"Edit fragments, run-ons, comma splices, and vague pronouns (Indiana 6.W.6, 6.W.7, 6.W.5).",accent:"#d69b35",tint:"#fbf2df",ready:true},
+ {id:"writing",icon:"✍️",title:"Writing Studio",desc:"Complete, combine, change, and create sentences with self-checks (Indiana 6.W.5, 6.W.6, 6.W.7).",accent:"#8964b5",tint:"#f1eafa",ready:true},
+ {id:"mastery",icon:"🏆",title:"Mastery Center",desc:"Independent no-hint checks across Levels 1–4 with skill breakdown (Indiana 6.W.6, 6.W.7).",accent:"#c46c87",tint:"#faeaf0",ready:true},
+ {id:"reading",icon:"📖",title:"Grammar in Context",desc:"Edit texts, announcements, emails, and sports articles (Indiana 6.W.5, 6.W.6, 6.W.7, 6.RC.1, 6.RC.10).",accent:"#4d9295",tint:"#e6f3f2",ready:true},
+ {id:"challenge",icon:"💡",title:"Challenge Bench",desc:"Stretch your skills with complex revision & multi-clause analysis (Indiana 6.W.6, 6.W.7, 6.W.5).",accent:"#657b9e",tint:"#eaf0f8",ready:true}
 ];
 
 const writingStudioActivities = [
@@ -300,12 +302,14 @@ const masteryBank = [
  {id:"m1",level:"Level 1 • Discover",skill:"6.W.6a Subject & Object Pronouns",q:"Which pronoun correctly completes “Maya and ___ organized the supply bin”?",opts:["me","I","him","them"],a:1,why:"“I” is a subject pronoun and belongs in the subject position (“I organized the supply bin”)."},
  {id:"m2",level:"Level 1 • Discover",skill:"6.W.6b Clauses",q:"Which group of words is a dependent clause?",opts:["The bus arrived on time","Because the bridge was closed","We finished the science lab","The bell rang loudly"],a:1,why:"“Because the bridge was closed” starts with “Because” and cannot stand alone."},
  {id:"m3",level:"Level 2 • Understand",skill:"6.W.6a Possessive & Reflexive Pronouns",q:"Why is “themselves” needed in “The sixth graders built the display themselves”?",opts:["It shows ownership of the display.","It reflects back to the plural subject “The sixth graders.”","It replaces a singular noun.","It joins two independent clauses."],a:1,why:"“Themselves” is a plural reflexive/intensive pronoun matching “The sixth graders.”"},
- {id:"m4",level:"Level 2 • Understand",skill:"6.W.6b Sentence Types",q:"What makes “Although it was chilly, we walked to the library” a complex sentence?",opts:["It has two independent clauses joined with a comma.","It pairs one dependent clause with one independent clause.","It has two fragments.","It has no subject."],a:1,why:"“Although it was chilly” is dependent, and “we walked to the library” is independent."},
+ {id:"m4",level:"Level 2 • Understand",skill:"6.W.6b / 6.W.7 Sentence Types & Punctuation",q:"What makes “Although it was chilly, we walked to the library” a complex sentence?",opts:["It has two independent clauses joined with a comma.","It pairs one dependent clause with one independent clause.","It has two fragments.","It has no subject."],a:1,why:"“Although it was chilly” is dependent, and “we walked to the library” is independent."},
  {id:"m5",level:"Level 3 • Apply",skill:"6.W.6a Vague & Ambiguous Pronouns",q:"Which revision best fixes “Devon told Carlos that his lunchbox was on the table” (meaning Carlos's lunchbox)?",opts:["Devon told Carlos that his lunchbox was on the table.","Devon told Carlos that Carlos's lunchbox was on the table.","His lunchbox told Devon.","Devon told Carlos he was on the table."],a:1,why:"Naming “Carlos's lunchbox” eliminates ambiguity between Devon and Carlos."},
- {id:"m6",level:"Level 3 • Apply",skill:"6.W.6b Fragments & Comma Splices",q:"Which revision fixes the comma splice in “We checked our answers, we turned in the packet”?",opts:["We checked our answers we turned in the packet.","We checked our answers, and we turned in the packet.","Because we checked our answers, we turned in.","Checked our answers, we turned in the packet."],a:1,why:"Adding a coordinating conjunction (“and”) after the comma joins the two independent clauses properly."},
- {id:"m7",level:"Level 4 • Challenge",skill:"6.W.6b Compound-Complex Sentences",q:"Which sentence combines a dependent clause with two independent clauses?",opts:["When the timer beeped, Maya saved her draft, and she shared it with her partner.","When the timer beeped, Maya saved her draft.","Maya saved her draft, and she shared it.","Saving her draft when the timer beeped."],a:0,why:"“When the timer beeped” (dependent) + “Maya saved her draft” (independent) + “she shared it with her partner” (independent) forms a compound-complex sentence."},
+ {id:"m6",level:"Level 3 • Apply",skill:"6.W.6b / 6.W.7 Fragments & Comma Splices",q:"Which revision fixes the comma splice in “We checked our answers, we turned in the packet”?",opts:["We checked our answers we turned in the packet.","We checked our answers, and we turned in the packet.","Because we checked our answers, we turned in.","Checked our answers, we turned in the packet."],a:1,why:"Adding a coordinating conjunction (“and”) after the comma joins the two independent clauses properly."},
+ {id:"m7",level:"Level 4 • Challenge",skill:"6.W.6b / 6.W.7 Compound-Complex Sentences",q:"Which sentence combines a dependent clause with two independent clauses?",opts:["When the timer beeped, Maya saved her draft, and she shared it with her partner.","When the timer beeped, Maya saved her draft.","Maya saved her draft, and she shared it.","Saving her draft when the timer beeped."],a:0,why:"“When the timer beeped” (dependent) + “Maya saved her draft” (independent) + “she shared it with her partner” (independent) forms a compound-complex sentence."},
  {id:"m8",level:"Level 4 • Challenge",skill:"6.W.6a Pronoun Number & Person Consistency",q:"Which sentence keeps pronoun number and person consistent?",opts:["If a student forgets their pass, you must sign in at the office.","When players arrive early, they warm up near the baseline.","If someone wants to join, you should bring their notebook.","Each runner must check your lane number."],a:1,why:"“Players” (third-person plural) matches “they” (third-person plural) without shifting to “you.”"}
 ];
+
+const writingTeacherNoteHtml = `<div class="note"><strong>Share with your teacher:</strong> Writing responses are saved in this browser on this device. Show your saved work to your teacher or open <strong>Teacher</strong> in the footer (or press <strong>Alt + Shift + T</strong>) to download or print a progress report so your teacher can check your writing.</div>`;
 
 const moduleContent = {
  pronoun: {
@@ -375,6 +379,7 @@ const moduleContent = {
     <textarea id="writingResponse" placeholder="Write your improved passage here..."></textarea>
     <div id="reExplainBox" class="re-explain-box hidden"></div>
     <div class="tip"><strong>Self-check:</strong> Did you replace repeated nouns with clear pronouns? Can a reader tell who or what each pronoun means?</div>
+    ${writingTeacherNoteHtml}
     <div class="action-row">
       <button class="audio-btn" onclick="speakText(currentSpeechText)">🔊 Listen</button>
       <button class="audio-btn alt" onclick="explainCurrentAgain()">💡 Explain Again</button>
@@ -401,15 +406,15 @@ const moduleContent = {
   sampleSentence: "Maya has a puppy. She takes it for a walk."
  },
  sentence: {
-  eyebrow: "SENTENCE LAB • MODULE 2 • INDIANA 6.W.6b",
+  eyebrow: "SENTENCE LAB • MODULE 2 • INDIANA 6.W.6b • 6.W.7",
   title: "Clauses & Sentence Builder",
-  subtitle: "Distinguish clauses, combine short sentences, and build simple, compound, complex, and compound-complex structures.",
+  subtitle: "Distinguish clauses, punctuate compound and complex sentences, and build clear structures.",
   learnHtml: `
     <h2>🧩 Independent vs. dependent clauses</h2>
     <p>A <strong>complete sentence</strong> needs a subject and predicate and expresses a full thought. An <strong>independent clause</strong> can stand alone, while a <strong>dependent clause</strong> starts with a word like <em>when</em>, <em>because</em>, or <em>although</em> and cannot stand alone.</p>
     <div class="example">
-      <p><strong>Independent clause:</strong> <span class="word-clause">The dog barked.</span> (Complete thought)</p>
-      <p><strong>Dependent clause:</strong> <span class="word-clause">when the mail carrier arrived</span> (Needs a main clause)</p>
+      <p><strong>Independent clause:</strong> <span class="word-clause">The stadium lights flickered.</span> (Complete thought)</p>
+      <p><strong>Dependent clause:</strong> <span class="word-clause">when the crowd cheered</span> (Needs a main clause)</p>
     </div>
     <h3>Four sixth-grade sentence structures</h3>
     <p><strong>Simple:</strong> 1 independent clause. <strong>Compound:</strong> 2+ independent clauses joined with a comma + FANBOYS (<em>and, but, so</em>) or semicolon. <strong>Complex:</strong> 1 independent + 1+ dependent clause. <strong>Compound-Complex:</strong> 2+ independent clauses + 1+ dependent clause.</p>
@@ -424,8 +429,8 @@ const moduleContent = {
   seeHtml: `
     <h2>👀 Visual Sentence Analyzer</h2>
     <p>See how clauses stack together to form each sentence type.</p>
-    <div class="example"><strong>Simple</strong><p><span class="word-clause">The dog barked loudly.</span></p><p class="small">1 independent clause.</p></div>
-    <div class="example"><strong>Compound</strong><p><span class="word-clause">The dog barked</span>, and <span class="word-clause">the mail carrier arrived</span>.</p><p class="small">2 independent clauses joined with a comma and <em>and</em>.</p></div>
+    <div class="example"><strong>Simple</strong><p><span class="word-clause">The stadium lights flickered.</span></p><p class="small">1 independent clause.</p></div>
+    <div class="example"><strong>Compound</strong><p><span class="word-clause">The stadium lights flickered</span>, and <span class="word-clause">the crowd cheered</span>.</p><p class="small">2 independent clauses joined with a comma and <em>and</em>.</p></div>
     <div class="example"><strong>Complex</strong><p><span class="word-repair">Although it was raining</span>, <span class="word-clause">we played outside</span>.</p><p class="small">1 dependent clause + 1 independent clause.</p></div>
     <div class="example"><strong>Compound-Complex</strong><p><span class="word-repair">When the bell rang</span>, <span class="word-clause">Maya packed her bag</span>, and <span class="word-clause">she walked to the bus</span>.</p><p class="small">1 dependent clause + 2 independent clauses.</p></div>
     <div id="reExplainBox" class="re-explain-box hidden"></div>
@@ -437,19 +442,19 @@ const moduleContent = {
     <div class="action-row"><button class="secondary-action" onclick="showStep('learn')">← Back</button><button class="primary-btn" onclick="showStep('try')">Try It →</button></div>
   `,
   tryTitle: "🧪 Try It: Clause check & sentence builder",
-  tryIntro: "Complete the practice question, then click tiles below to build a combined sentence.",
+  tryIntro: "Complete the practice question, then click tiles below to build a compound sentence.",
   practiceItems: [
    {q:"Which group of words is a dependent clause?",opts:["The choir sang loudly","When the bell rang","We packed our bags","The bus arrived early"],a:1,why:"“When the bell rang” starts with “When” and cannot stand alone as a complete sentence.",simpler:"A dependent clause starts with a word like when, because, or although and leaves you waiting for more.",altExample:"“Because it started to snow” leaves you asking: what happened because it started to snow?",retryQ:"Which group of words cannot stand alone as a complete sentence?",retryOpts:["Although the rain stopped","The players cheered","We finished the lab","Tessa opened her book"],retryA:0,retryWhy:"“Although the rain stopped” is a dependent clause and needs an independent clause."},
-   {q:"How are “The dog barked” and “The mail carrier arrived” combined in “The dog barked, and the mail carrier arrived”?",opts:["As a fragment","As a compound sentence","As a single dependent clause","As a run-on"],a:1,why:"Two independent clauses are joined with a comma and coordinating conjunction (“and”).",simpler:"Compound = two complete thoughts joined together smoothly (like with ', and' or ', so').",altExample:"“The bell rang, so we lined up.”",retryQ:"Which sentence is a compound sentence?",retryOpts:["When the bell rang, we lined up.","The bell rang, so we lined up.","Because the bell rang.","Running down the hall."],retryA:1,retryWhy:"“The bell rang, so we lined up” joins two independent clauses with ', so'."},
+   {q:"How are “The stadium lights flickered” and “the crowd cheered” combined in “The stadium lights flickered, and the crowd cheered”?",opts:["As a fragment","As a compound sentence","As a single dependent clause","As a run-on"],a:1,why:"Two independent clauses are joined with a comma and coordinating conjunction (“and”).",simpler:"Compound = two complete thoughts joined together smoothly (like with ', and' or ', so').",altExample:"“The bell rang, so we lined up.”",retryQ:"Which sentence is a compound sentence?",retryOpts:["When the bell rang, we lined up.","The bell rang, so we lined up.","Because the bell rang.","Running down the hall."],retryA:1,retryWhy:"“The bell rang, so we lined up” joins two independent clauses with ', so'."},
    {q:"Which sentence is a complex sentence?",opts:["The wind blew hard.","The wind blew hard, and branches fell.","Because the wind blew hard, branches fell.","Branches fell the wind blew hard."],a:2,why:"It joins a dependent clause (“Because the wind blew hard”) with an independent clause (“branches fell”).",simpler:"Complex = one complete thought plus a dependent clause (often starting with when, because, or although).",altExample:"“We stayed inside when the thunder started.”",retryQ:"Which sentence has a dependent clause joined to a complete thought?",retryOpts:["Although we were tired, we kept reading.","We were tired and hungry.","The game ended at five.","Pack your folder."],retryA:0,retryWhy:"“Although we were tired” is a dependent clause attached to “we kept reading.”"},
    {q:"What is missing from “Before the assembly started in the gym”?",opts:["A subject and predicate that finish a complete thought","A noun","A capital letter","A period"],a:0,why:"“Before the assembly started in the gym” is a dependent clause/fragment without a main clause.",simpler:"Even with a capital letter and period, a group of words isn't a complete sentence if the thought isn't finished.",altExample:"Add a main clause: “Before the assembly started in the gym, we found our seats.”",retryQ:"How do you make “Before the assembly started in the gym” a complete sentence?",retryOpts:["Add another 'before'.","Add a complete main thought like “we found our seats.”","Remove the space between words.","Change it to a question."],retryA:1,retryWhy:"Adding a complete main thought finishes the sentence."},
    {q:"Which sentence is compound-complex?",opts:["When the rain stopped, we went outside, and we played catch.","We went outside and played catch.","Because the rain stopped, we went outside.","The rain stopped, so we went outside."],a:0,why:"It has one dependent clause (“When the rain stopped”) and two independent clauses (“we went outside” and “we played catch”).",simpler:"Compound-complex = a dependent hook clause PLUS two full independent thoughts.",altExample:"“Although it was late, Sam practiced, and Mia kept score.”",retryQ:"Which sentence has BOTH a dependent clause and two independent clauses?",retryOpts:["While the soup simmered, Leo set the table, and Ava sliced the bread.","Leo set the table, and Ava sliced the bread.","While the soup simmered, Leo set the table.","Leo set the table."],retryA:0,retryWhy:"“While the soup simmered” is dependent, and “Leo set the table” + “Ava sliced the bread” are two independent clauses."}
   ],
   builder: {
    title: "🧱 Sentence Builder Lab (Click Tiles to Combine)",
-   prompt: "Combine the ideas “The dog barked.” and “The mail carrier arrived.” Click tiles in order to build: The dog barked, and the mail carrier arrived.",
-   target: "The dog barked, and the mail carrier arrived.",
-   tiles: ["The dog barked,", "and", "the mail carrier arrived.", "because", "when"]
+   prompt: "Combine the two complete thoughts “The stadium lights flickered.” and “The crowd cheered.” into a compound sentence using a comma and “and”: The stadium lights flickered, and the crowd cheered.",
+   target: "The stadium lights flickered, and the crowd cheered.",
+   tiles: ["The stadium lights flickered,", "and", "the crowd cheered.", "because", "when"]
   },
   writeHtml: `
     <h2>✍️ Write It: Combine two ideas</h2>
@@ -459,6 +464,7 @@ const moduleContent = {
     <textarea id="writingResponse" placeholder="Write your combined sentence here..."></textarea>
     <div id="reExplainBox" class="re-explain-box hidden"></div>
     <div class="tip"><strong>Self-check:</strong> Did you connect both ideas into a complete sentence without creating a run-on or comma splice?</div>
+    ${writingTeacherNoteHtml}
     <div class="action-row">
       <button class="audio-btn" onclick="speakText(currentSpeechText)">🔊 Listen</button>
       <button class="audio-btn alt" onclick="explainCurrentAgain()">💡 Explain Again</button>
@@ -482,12 +488,12 @@ const moduleContent = {
    try:"Check whether the words can stand alone as a full sentence or need more information to finish the thought.",
    write:"Try starting with 'When the rain stopped,' or joining with ', so we went outside to play.'"
   },
-  sampleSentence: "Although it was raining, we played outside."
+  sampleSentence: "The stadium lights flickered, and the crowd cheered."
  },
  repair: {
-  eyebrow: "REPAIR WORKSHOP • MODULE 3",
+  eyebrow: "REPAIR WORKSHOP • MODULE 3 • INDIANA 6.W.6 • 6.W.7 • 6.W.5",
   title: "Fixing Grammar & Sentence Problems",
-  subtitle: "Diagnose fragments, run-ons, comma splices, and vague pronouns—and repair them.",
+  subtitle: "Diagnose fragments, run-ons, comma splices, and vague pronouns—and edit them cleanly.",
   learnHtml: `
     <h2>🛠️ Diagnosis before repair</h2>
     <p>Before fixing a sentence, figure out <strong>what is wrong</strong>: is it a <strong>fragment</strong> (incomplete thought), a <strong>comma splice / run-on</strong> (two full thoughts joined without proper connection), or a <strong>vague pronoun</strong> (unclear reference)?</p>
@@ -534,6 +540,7 @@ const moduleContent = {
     <textarea id="writingResponse" placeholder="Write your repaired sentence here..."></textarea>
     <div id="reExplainBox" class="re-explain-box hidden"></div>
     <div class="tip"><strong>Self-check:</strong> Did you fix the comma splice (for example, using a period or a comma + conjunction like <em>but</em> or <em>yet</em>)?</div>
+    ${writingTeacherNoteHtml}
     <div class="action-row">
       <button class="audio-btn" onclick="speakText(currentSpeechText)">🔊 Listen</button>
       <button class="audio-btn alt" onclick="explainCurrentAgain()">💡 Explain Again</button>
@@ -560,9 +567,9 @@ const moduleContent = {
   sampleSentence: "The movie started late, yet we still made it home before midnight."
  },
  writing: {
-  eyebrow: "WRITING STUDIO • MODULE 4",
+  eyebrow: "WRITING STUDIO • MODULE 4 • INDIANA 6.W.5 • 6.W.6 • 6.W.7",
   title: "Writing & Sentence Composition Studio",
-  subtitle: "Complete starters, combine ideas, clarify pronouns, and create original sentences using a self-check guide.",
+  subtitle: "Draft, revise, combine, and punctuate original sentences using a writer's self-check guide.",
   learnHtml: `
     <h2>✍️ Writing Studio: Compose with purpose</h2>
     <p>Grammar comes alive when you write your own sentences. In <strong>Writing Studio</strong>, you'll practice four composition moves: <strong>Complete the Sentence</strong>, <strong>Combine the Sentences</strong>, <strong>Change the Sentence</strong>, and <strong>Create Your Own</strong>.</p>
@@ -604,6 +611,7 @@ const moduleContent = {
   writeHtml: `
     <h2>✍️ Write It: Four-Activity Writing Studio</h2>
     <p>Choose any of the four writing activities below. Each draft saves automatically on this device, and you can use the checklist to review your work.</p>
+    ${writingTeacherNoteHtml}
     <div class="studio-tabs" id="studioTabs"></div>
     <div id="studioWorkspace"></div>
     <div id="reExplainBox" class="re-explain-box hidden"></div>
@@ -628,7 +636,7 @@ const moduleContent = {
   sampleSentence: "Although I was tired after practice, I still finished my reading notes."
  },
  mastery: {
-  eyebrow: "MASTERY CENTER • MODULE 5 • PROVE IT",
+  eyebrow: "MASTERY CENTER • MODULE 5 • INDIANA 6.W.6 • 6.W.7",
   title: "Independent Mastery Assessment",
   subtitle: "No-hint, untimed independent check across Levels 1–4 with skill-by-skill results and printable summary.",
   learnHtml: `
@@ -677,16 +685,16 @@ const moduleContent = {
   },
   reExplain: {
    learn:"Practice scores stay in practice mode; only Mastery Center records independent mastery bands.",
-   see:"Each question tests a specific Indiana 6.W.6a or 6.W.6b skill so you can see exactly what to review.",
+   see:"Each question tests a specific Indiana 6.W.6 or 6.W.7 skill so you can see exactly what to review.",
    try:"Read each option carefully and eliminate choices that create fragments, comma splices, or unclear pronouns.",
    write:"If a skill shows Developing or Beginning, jump back to that station to practice and try again."
   },
   sampleSentence: "When the timer beeped, Maya saved her draft, and she shared it with her partner."
  },
  reading: {
-  eyebrow: "GRAMMAR IN CONTEXT • MODULE 6",
+  eyebrow: "GRAMMAR IN CONTEXT • MODULE 6 • INDIANA 6.W.5 • 6.W.6 • 6.W.7 • 6.RC.1 • 6.RC.10",
   title: "Grammar in the Real World",
-  subtitle: "Spot and fix pronoun and sentence issues in texts, school announcements, emails, and sports articles.",
+  subtitle: "Analyze meaning and fix pronoun, clause, and punctuation issues in texts, announcements, emails, and sports articles.",
   learnHtml: `
     <h2>📖 Why real-world context matters</h2>
     <p>Grammar isn't just for worksheets—it keeps <strong>text messages</strong>, <strong>school announcements</strong>, <strong>emails</strong>, and <strong>sports recaps</strong> clear so readers never get confused.</p>
@@ -735,6 +743,7 @@ const moduleContent = {
     <textarea id="writingResponse" placeholder="Rewrite the announcement clearly..."></textarea>
     <div id="reExplainBox" class="re-explain-box hidden"></div>
     <div class="tip"><strong>Self-check:</strong> Did you fix the opening fragment (“Because...”), fix the comma splice, and change “it” to match plural “display boards”?</div>
+    ${writingTeacherNoteHtml}
     <div class="action-row">
       <button class="primary-btn" onclick="saveWriting()">Save my writing</button>
       <button class="secondary-action" onclick="showStep('try')">← Back to practice</button>
@@ -756,9 +765,9 @@ const moduleContent = {
   sampleSentence: "Jordan passed to Malik near the baseline, and Malik scored two points."
  },
  challenge: {
-  eyebrow: "CHALLENGE BENCH • MODULE 7 • LEVEL 4 STRETCH",
+  eyebrow: "CHALLENGE BENCH • MODULE 7 • INDIANA 6.W.6 • 6.W.7 • 6.W.5",
   title: "Challenge Bench",
-  subtitle: "Stretch your skills with compound-complex sentences, pronoun consistency, and multi-error revisions.",
+  subtitle: "Stretch your skills with compound-complex sentences, punctuation, pronoun consistency, and multi-error revisions.",
   learnHtml: `
     <h2>💡 Ready for Level 4 stretch work?</h2>
     <p>On the <strong>Challenge Bench</strong>, you'll combine multiple sixth-grade skills at once: keeping pronoun number and person consistent, clarifying tricky antecedents, and building <strong>compound-complex</strong> sentences.</p>
@@ -792,6 +801,7 @@ const moduleContent = {
     <textarea id="writingResponse" placeholder="Write your compound-complex sentence here..."></textarea>
     <div id="reExplainBox" class="re-explain-box hidden"></div>
     <div class="tip"><strong>Self-check:</strong> Does your sentence include 1 dependent clause AND 2 complete independent thoughts joined cleanly?</div>
+    ${writingTeacherNoteHtml}
     <div class="action-row">
       <button class="primary-btn" onclick="saveWriting()">Save my writing</button>
       <button class="secondary-action" onclick="showStep('try')">← Back to practice</button>
@@ -825,6 +835,7 @@ let selectedSortCard = null, sortAnswers = {};
 let builtTiles = [], builderFeedback = "";
 let currentStep = "learn";
 let currentSpeechText = "Welcome to the Grammar Lab. Choose a learning station to begin.";
+let iconTapCount = 0, iconTapTimer = null;
 
 function defaultState(){return {studentName:"",explored:[],practiceAttempts:0,practiceBest:0,writings:{},studioDrafts:{},studioChecks:{},checks:[],lastVisit:null};}
 function loadState(){
@@ -835,6 +846,67 @@ function loadState(){
  }catch(e){return defaultState();}
 }
 function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){console.warn("Progress could not be saved in this browser.",e);}renderProgress();}
+
+function renderWritingBreakdownHtml(writingsObj, studioDraftsObj, studioChecksObj){
+ const w=writingsObj||{};
+ const s=studioDraftsObj||{};
+ const c=studioChecksObj||{};
+ const moduleLabels={
+  pronoun:"Module 1: Pronoun Lab",
+  sentence:"Module 2: Sentence Lab",
+  repair:"Module 3: Repair Workshop",
+  reading:"Module 6: Grammar in Context",
+  challenge:"Module 7: Challenge Bench"
+ };
+ const modRows=Object.keys(moduleLabels)
+  .filter(k=>w[k] && String(w[k]).trim())
+  .map(k=>`<tr><td><strong>${escapeHtml(moduleLabels[k])}</strong></td><td>${escapeHtml(w[k])}</td></tr>`);
+
+ const studioRows=writingStudioActivities
+  .filter(act=>s[act.id] && String(s[act.id]).trim())
+  .map(act=>{
+   const checkedCount=(c[act.id]||[]).length;
+   return `<tr><td><strong>Writing Studio — ${escapeHtml(act.label)}</strong><br><span class="small">Checklist: ${checkedCount}/${act.checks.length} checked</span></td><td>${escapeHtml(s[act.id])}</td></tr>`;
+  });
+
+ const allRows=[...modRows,...studioRows];
+ if(!allRows.length){
+  return '<p class="small">No saved writing responses yet.</p>';
+ }
+ return `
+  <table class="mastery-table">
+   <thead><tr><th style="width:28%">Station / Prompt</th><th>Student Writing Response</th></tr></thead>
+   <tbody>${allRows.join("")}</tbody>
+  </table>`;
+}
+
+function renderCurrentDeviceWriting(){
+ const el=document.getElementById("currentDeviceWritingView");
+ if(!el)return;
+ el.innerHTML=`
+  <div class="lab-box">
+   <h3>✍️ Saved Writing on This Device</h3>
+   <p class="small">Review student writing responses saved in this browser, or download/print the progress report to inspect a student's file.</p>
+   ${renderWritingBreakdownHtml(state.writings,state.studioDrafts,state.studioChecks)}
+  </div>`;
+}
+
+function toggleTeacherPanel(forceOpen){
+ const p=document.getElementById("teacherPanel");
+ if(!p)return;
+ showView("homeView");
+ const shouldShow=typeof forceOpen==="boolean"?forceOpen:p.classList.contains("hidden");
+ p.classList.toggle("hidden",!shouldShow);
+ renderProgress();
+ renderCurrentDeviceWriting();
+ if(shouldShow)p.scrollIntoView({behavior:"smooth"});
+}
+function handleIconTap(){
+ iconTapCount++;
+ clearTimeout(iconTapTimer);
+ iconTapTimer=setTimeout(()=>{iconTapCount=0;},1200);
+ if(iconTapCount>=3){iconTapCount=0;toggleTeacherPanel();}
+}
 
 function getPerformanceBand(pct){
  if(pct>=90)return {label:"Mastered",cls:"band-mastered",desc:"Consistently applies the skill"};
@@ -855,12 +927,12 @@ function renderStations(){
  const grid=document.getElementById("stationGrid");
  const badgeMap={
   pronoun:"Module 1 • 6.W.6a",
-  sentence:"Module 2 • 6.W.6b",
-  repair:"Module 3 • Editing",
-  writing:"Module 4 • Studio",
-  mastery:"Module 5 • Prove It",
-  reading:"Module 6 • Context",
-  challenge:"Module 7 • Level 4"
+  sentence:"Module 2 • 6.W.6b • 6.W.7",
+  repair:"Module 3 • 6.W.6 • 6.W.7 • 6.W.5",
+  writing:"Module 4 • 6.W.5 • 6.W.6 • 6.W.7",
+  mastery:"Module 5 • 6.W.6 • 6.W.7",
+  reading:"Module 6 • 6.W.5–7 • 6.RC.1, 10",
+  challenge:"Module 7 • 6.W.6 • 6.W.7 • 6.W.5"
  };
  grid.innerHTML=modules.map(m=>`
  <button class="module-card" style="--accent:${m.accent};--tint:${m.tint}" onclick="selectStation('${m.id}')">
@@ -1182,9 +1254,9 @@ function checkBuiltSentence(){
  const b=moduleContent.sentence.builder;
  const attempt=builtTiles.join(" ").replace(/\s+,/g,",").trim();
  if(attempt===b.target){
-  builderFeedback='<div class="feedback good"><strong>Great build!</strong> You formed the compound sentence “The dog barked, and the mail carrier arrived.”</div>';
+  builderFeedback='<div class="feedback good"><strong>Great build!</strong> You formed the compound sentence “The stadium lights flickered, and the crowd cheered.”</div>';
  }else{
-  builderFeedback=`<div class="feedback try"><strong>Current build:</strong> ${escapeHtml(attempt||"(empty)")}<br>Try starting with “The dog barked,” then “and”, then “the mail carrier arrived.”</div>`;
+  builderFeedback=`<div class="feedback try"><strong>Current build:</strong> ${escapeHtml(attempt||"(empty)")}<br>Try starting with “The stadium lights flickered,” then “and”, then “the crowd cheered.”</div>`;
  }
  renderInteractiveLab();
 }
@@ -1244,16 +1316,18 @@ function saveStudioDraft(actId){
  state.studioDrafts[actId]=val;
  state.writings.writingStudio=val;
  saveState();
+ renderCurrentDeviceWriting();
  const checkedCount=(state.studioChecks[actId]||[]).length;
  const totalChecks=(writingStudioActivities.find(x=>x.id===actId)||{checks:[]}).checks.length;
- document.getElementById("studioFeedback").innerHTML=`<div class="feedback good"><strong>Draft saved on this device!</strong> You checked ${checkedCount} of ${totalChecks} self-check items.</div>`;
+ document.getElementById("studioFeedback").innerHTML=`<div class="feedback good"><strong>Draft saved on this device!</strong> You checked ${checkedCount} of ${totalChecks} self-check items. Show your work to your teacher or download/print your report so your teacher can check it.</div>`;
 }
 
 function saveWriting(){
  const value=document.getElementById("writingResponse").value.trim();
  if(!value){document.getElementById("writingFeedback").innerHTML='<div class="feedback try">Write a sentence or two before saving your work.</div>';return;}
  state.writings[currentModuleId]=value;saveState();
- document.getElementById("writingFeedback").innerHTML='<div class="feedback good"><strong>Your writing has been saved on this device.</strong><br>Check your work: Did you check clarity and meaning?</div>';
+ renderCurrentDeviceWriting();
+ document.getElementById("writingFeedback").innerHTML='<div class="feedback good"><strong>Your writing has been saved on this device.</strong><br>Show your work to your teacher or open Teacher Controls (<strong>Alt + Shift + T</strong> or <strong>Teacher</strong> in the footer) to download or print your progress report for your teacher to check.</div>';
 }
 function speakText(text){
  currentSpeechText=text;
@@ -1303,6 +1377,8 @@ function importStudentReport(event){
       <thead><tr><th>Skill</th><th>Result</th><th>Student Choice</th></tr></thead>
       <tbody>${(latest.details||[]).map(d=>`<tr><td>${escapeHtml(d.skill)}</td><td>${d.correct?'✓ Correct':'✗ Missed'}</td><td>${escapeHtml(d.chosen)}</td></tr>`).join("")}</tbody>
      </table>`:'<p class="small">No independent Mastery Check recorded in this file yet.</p>'}
+     <h4 style="margin-top:14px">✍️ Saved Writing Responses</h4>
+     ${renderWritingBreakdownHtml(data.savedWriting,data.studioDrafts,data.studioChecks)}
     </div>`;
   }catch(err){
    alert("Could not read that JSON report file.");
@@ -1312,13 +1388,13 @@ function importStudentReport(event){
 }
 function resetProgress(){
  if(!confirm("Reset all Grammar Lab progress saved in this browser on this device? This cannot be undone."))return;
- state=defaultState();saveState();const ta=document.getElementById("writingResponse");if(ta)ta.value="";alert("Progress has been reset on this device.");
+ state=defaultState();saveState();renderCurrentDeviceWriting();const ta=document.getElementById("writingResponse");if(ta)ta.value="";alert("Progress has been reset on this device.");
 }
 document.getElementById("studentName").addEventListener("input",e=>{state.studentName=e.target.value.trim();saveState();});
 document.addEventListener("keydown",e=>{
- if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==="t"){e.preventDefault();const p=document.getElementById("teacherPanel");p.classList.toggle("hidden");renderProgress();if(!p.classList.contains("hidden"))p.scrollIntoView({behavior:"smooth"});}
+ if(e.altKey&&e.shiftKey&&e.key.toLowerCase()==="t"){e.preventDefault();toggleTeacherPanel();}
 });
-renderStations();renderProgress();
+renderStations();renderProgress();renderCurrentDeviceWriting();
 </script>
 </body>
 </html>
